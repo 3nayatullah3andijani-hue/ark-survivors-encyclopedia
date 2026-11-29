@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a16"><title>موسوعة الناجين | ARK: Survival Evolved</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="#"><span class="mark">A</span><span><b>موسوعة الناجين</b><small>ARK: SURVIVAL EVOLVED · THE ISLAND</small></span></a>
+ <nav><button class="nav active" data-page="home">الرئيسية</button><button class="nav" data-page="creatures">المخلوقات</button><button class="nav" data-page="resources">الموارد</button><button class="nav" data-page="map">الخريطة</button><button class="nav" data-page="calculator">حاسبة التخدير</button><button class="nav" data-page="guide">دليل النجاة</button></nav>
+</header>
+<main>
+<section id="home" class="page show">
+ <div class="hero"><div class="hero-copy"><span class="eyebrow">دليلك للبقاء على الجزيرة</span><h1>النجاة تبدأ<br><em>بالمعرفة.</em></h1><p>موسوعة عربية للعبة ARK: Survival Evolved، تجمع المخلوقات والموارد وأساسيات الاستكشاف في مكان واحد.</p><div class="hero-actions"><button class="primary" data-go="creatures">استكشف المخلوقات</button><button class="ghost" data-go="map">افتح الخريطة</button></div></div><div class="hero-art"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="island"></div><div class="hero-label">THE ISLAND <small>ARK SURVIVAL EVOLVED</small></div></div></div>
+ <div class="stats"><div><b id="creatureCount">—</b><span>مدخل مخلوق</span></div><div><b>6</b><span>فئات موارد رئيسية</span></div><div><b>1×</b><span>معيار الترويض المرجعي</span></div></div>
+ <div class="section-head"><div><span class="eyebrow">ابدأ رحلتك</span><h2>ماذا تبحث عنه؟</h2></div></div>
+ <div class="tiles"><button data-go="creatures"><span>🦖</span><b>موسوعة المخلوقات</b><small>ابحث بالاسم العربي أو الإنجليزي</small></button><button data-go="resources"><span>⛏️</span><b>دليل الموارد</b><small>تعرف على الموارد وطرق جمعها</small></button><button data-go="map"><span>🧭</span><b>خريطة الجزيرة</b><small>خريطة فعلية قابلة للتكبير والتحريك</small></button><button data-go="calculator"><span>🎯</span><b>حاسبة التخدير</b><small>احسب الأسهم والطلقات حسب Torpor</small></button></div>
+ <p class="notice">تنبيه الدقة: هذه النسخة تفصل بين المعلومات المعروفة والبيانات التي لم تُتحقق إحداثياتها أو قيمها بعد. لن نعرض أرقام ترويض أو مواقع تخمينية على أنها حقائق.</p>
+</section>
+<section id="creatures" class="page">
+ <div class="section-head"><div><span class="eyebrow">قاعدة المخلوقات</span><h2>مخلوقات الجزيرة</h2><p>البحث يشمل القائمة كاملة حتى لو لم تفتح أي تصنيف.</p></div><span class="count" id="resultCount"></span></div>
+ <div class="searchbar"><span>⌕</span><input id="creatureSearch" placeholder="ابحث عن Rex أو ريكس أو طائر..." autocomplete="off"><button id="clearSearch">مسح</button></div>
+ <div class="filters" id="groups"></div><div id="creatureGrid" class="creature-grid"></div>
+ <div id="empty" class="empty hidden">ما لقينا نتيجة مطابقة. جرّب اسمًا آخر.</div>
+</section>
+<section id="detail" class="page">
+ <button class="back" data-go="creatures">← العودة للمخلوقات</button><div id="creatureDetail"></div>
+</section>
+<section id="resources" class="page">
+ <div class="section-head"><div><span class="eyebrow">التجميع والتصنيع</span><h2>دليل الموارد</h2><p>الموارد الأساسية التي تعرضها خريطة The Island.</p></div></div>
+ <div class="resource-grid" id="resourceGrid"></div>
+ <div class="notice">تحديد مواقع العقد يحتاج إلى استيراد نقاط الخريطة الخاصة بإصدار Survival Evolved والتحقق من نظام الإحداثيات. لذلك لن تظهر علامات وهمية أو إحداثيات تقريبية غير موثقة.</div>
+</section>
+<section id="map" class="page">
+ <div class="section-head"><div><span class="eyebrow">استكشاف الجزيرة</span><h2>خريطة The Island الأصلية</h2><p>خريطة طبوغرافية فعلية للعبة ARK: Survival Evolved، مع تكبير وتحريك حر.</p></div></div>
+ <div class="map-layout">
+  <aside class="layers">
+   <h3>طبقات الخريطة</h3>
+   <label><input type="checkbox" checked disabled> التضاريس <small>الخريطة الأساسية</small></label>
+   <label><input type="checkbox" disabled> مواقع الموارد <small>بانتظار ملف نقاط موثق</small></label>
+   <label><input type="checkbox" disabled> الكهوف والآثار <small>بانتظار ملف نقاط موثق</small></label>
+   <label><input type="checkbox" disabled> ظهور المخلوقات <small>بانتظار ملف نقاط موثق</small></label>
+   <p class="layer-note">لم نضف علامات إحداثيات غير متحقق منها. ستُفعّل الطبقات عند إدخال بيانات موثقة خاصة بـ ASE.</p>
+  </aside>
+  <div class="map-panel">
+   <div class="map-toolbar">
+    <button id="zoomOut" aria-label="تصغير">−</button><button id="zoomIn" aria-label="تكبير">+</button>
+    <button id="mapReset">إعادة الضبط</button><span id="zoomValue">100%</span>
+    <small>اسحب الخريطة للتحريك · عجلة الفأرة للتكبير</small>
+   </div>
+   <div id="mapViewport" class="map-viewport" tabindex="0" aria-label="خريطة تفاعلية قابلة للتكبير والتحريك">
+    <img id="islandMap" draggable="false" alt="الخريطة الطبوغرافية لمنطقة The Island في ARK Survival Evolved"
+     src="https://gamepedia.cursecdn.com/arksurvivalevolved_gamepedia/0/04/The_Island_Topographic_Map.jpg"
+     onerror="this.onerror=null;this.alt='تعذر تحميل خريطة The Island. تحقق من اتصال الإنترنت أو حجب مصدر الصورة.';">
+   </div>
+   <p class="map-caption">مصدر الصورة: خريطة The Island الطبوغرافية الخاصة بـ ARK: Survival Evolved عبر أرشيف Gamepedia. يتطلب عرض الصورة اتصالًا بالإنترنت.</p>
+  </div>
+ </div>
+ <p class="notice">هذه الخريطة جغرافية فعلية وليست الرسم التخطيطي السابق. علامات الموارد والكهوف ومناطق الظهور لم تُفعّل بعد لأننا لا نريد وضع نقاط غير دقيقة.</p>
+</section>
+<section id="calculator" class="page">
+ <div class="section-head"><div><span class="eyebrow">أدوات الترويض</span><h2>حاسبة التخدير</h2><p>اختر مخلوقًا وأدخل مستواه. تظهر بيانات الترويض المتاحة تلقائيًا؛ القيم التقريبية موسومة بوضوح، ويمكنك تعديل Torpor يدويًا.</p></div></div>
+ <div class="calculator-card">
+  <div class="calc-grid">
+   <label>المخلوق
+    <select id="calcCreature"><option value="">اختر مخلوقًا</option></select>
+   </label>
+   <label>مستوى المخلوق
+    <input id="calcLevel" type="number" min="1" max="1500" value="150">
+   </label>
+   <label>قيمة الخمول المطلوبة (Torpor)
+    <input id="calcTorpor" type="number" min="1" step="1" placeholder="أدخل القيمة من بيانات موثوقة">
+   </label>
+   <label>ضرر السلاح (%)
+    <input id="calcDamage" type="number" min="1" max="1000" value="100">
+   </label>
+  </div>
+  <div id="tamingEstimate" class="calc-results"><h3>تقدير الطعام والوقت والمخدرات</h3><p>اختر مخلوقًا لعرض البيانات المتاحة. الحسابات المرجعية مبنية على بيانات ASE ومستوى 150 ومعدل Official 1× عند توفر معاملات المخلوق.</p></div>
+  <div class="calc-grid calc-rates">
+   <label>سرعة الترويض (Taming Speed)<input id="rateTaming" type="number" min="0.01" step="0.1" value="1"></label>
+   <label>استنزاف طعام المخلوق (Dino Food Drain)<input id="rateFood" type="number" min="0.01" step="0.1" value="1"></label>
+   <label>استنزاف الخمول (Wild Torpor Drain)<input id="rateTorpor" type="number" min="0.01" step="0.1" value="1"></label>
+  </div>
+  <div class="calc-weapons">
+   <label><input type="checkbox" id="useCrossbow" checked> كروس بو + سهم تخدير</label>
+   <label>ضرر الكروس بو (%) <input id="crossDamage" type="number" min="1" max="1000" value="100"></label>
+   <label><input type="checkbox" id="useRifle" checked> Longneck Rifle + Tranq Dart</label>
+   <label>ضرر الرايفل (%) <input id="rifleDamage" type="number" min="1" max="1000" value="100"></label>
+  </div>
+  <button class="primary" id="calcButton">احسب عدد الضربات</button>
+  <div id="calcResults" class="calc-results"><p>اختر المخلوق أولًا. سيظهر Torpor تلقائيًا عند توفر بياناته الموثقة؛ ويمكنك تعديل القيمة يدويًا عند الحاجة.</p></div>
+  <p class="calc-footnote">أساس الحساب عند ضرر 100%: سهم التخدير من الكروس بو يضيف 157.5 Torpor، وطلقة Tranq Dart من Longneck Rifle تضيف 221 Torpor. الأرقام تتغير حسب ضرر السلاح ومضاعف إصابة الرأس/الجسم، كما أن عدد الطلقات الفعلي قد يختلف بسبب توقيت الضربات وتراكم أثر التخدير.</p>
+ </div>
+ <div class="notice">تُعرض تقديرات الطعام والوقت والمخدرات للمخلوقات التي تتوفر لها معاملات موثقة، وتُعرض آليات الترويض الخاصة منفصلة. مدخلات معدلات السيرفر قابلة للربط في تحديث لاحق؛ القيم المعروضة هنا مرجعية عند Official 1×.</div>
+</section>
+<section id="guide" class="page">
+ <div class="section-head"><div><span class="eyebrow">أساسيات موثوقة</span><h2>دليل النجاة</h2><p>معلومات تأسيسية تساعدك قبل المغامرة.</p></div></div>
+ <div class="guide-grid"><article><span>01</span><h3>الترويض بالإغماء</h3><p>يُرفع مستوى الخمول باستخدام وسائل التخدير، ثم يُقدّم الطعام المناسب للمخلوق. تختلف الكمية والمدة حسب المستوى ونوع الطعام وإعدادات العالم.</p></article><article><span>02</span><h3>الترويض السلبي</h3><p>هو ترويض المخلوق دون تخديره أو إسقاطه. ضع الطعام المناسب في آخر خانة من شريط الأدوات، ثم اقترب منه واضغط زر الاستخدام لإطعامه عندما يسمح بذلك. ابتعد وانتظر حتى يجوع ويقبل الوجبة التالية. بعض المخلوقات تخاف أو تهاجم إذا اقتربت منها بطريقة خاطئة، وقد تحتاج طعامًا أو شروطًا خاصة.</p></article><article><span>03</span><h3>الإحداثيات</h3><p>تحقق من طريقة قراءة الإحداثيات في نسختك قبل الانطلاق. بعض خرائط المجتمع توضح اختلافات بين إحداثيات الخريطة المصغرة وطرق العرض الأخرى.</p></article><article><span>04</span><h3>إعدادات المرجع</h3><p>المرجع المقصود عند اكتمال بيانات الحاسبات: Official 1×، سرعة ترويض 1، استنزاف طعام 1، وإعدادات اللاعب الفردي معطلة. لا تُعرض نتائج رقمية قبل توثيق معادلاتها.</p></article></div>
+</section>
+</main>
+<footer><div class="brand"><span class="mark">A</span><span><b>موسوعة الناجين</b><small>مشروع مجتمعي غير رسمي</small></span></div><p>ARK: Survival Evolved — The Island</p><p class="muted">غير تابع لـ Studio Wildcard. أسماء اللعبة والمحتوى الأصلي مملوكة لأصحابها.</p></footer>
+<script src="app.js"></script>
+</body></html>
