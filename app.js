@@ -27,6 +27,7 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  let sourceIndex=0;
  const mapSources=[
   "https://arkforum.de/core/attachment/7318-map-the-island-regions-jpg/",
+  "https://steamuserimages-a.akamaihd.net/ugc/630853620337756810/A3CBBE430A779921D5D3C6B4C60E1113956EA6CE/?ima=fit&imcolor=%23000000&imh=1024&impolicy=Letterbox&imw=1024&letterbox=true",
   "https://gamepedia.cursecdn.com/arksurvivalevolved_gamepedia/0/04/The_Island_Topographic_Map.jpg",
   "https://ark.wiki.gg/images/0/04/The_Island_Topographic_Map.jpg",
   "https://www.bukanier.org/sites/default/files/karte/2025-02/The_Island_Map.jpg"
@@ -52,45 +53,37 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
    ctx.setTransform(dpr,0,0,dpr,0,0);
    ctx.clearRect(0,0,w,h);
    ctx.save();
-   ctx.strokeStyle="rgba(255,242,190,.78)";
-   ctx.lineWidth=1.25;
-   ctx.setLineDash([6,5]);
-   ctx.shadowColor="rgba(0,0,0,.85)";
-   ctx.shadowBlur=3;
-   for(let value=10;value<=90;value+=10){
-     const p=(value-COORD_MIN)/(COORD_MAX-COORD_MIN);
-     const x=p*w,y=p*h;
-     ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();
-     ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+   const source=img.currentSrc||img.src;
+   const hasEmbeddedGrid=/steamuserimages|bukanier/.test(source);
+   if(!hasEmbeddedGrid){
+     ctx.strokeStyle="rgba(255,242,190,.78)";
+     ctx.lineWidth=1.25;
+     ctx.setLineDash([6,5]);
+     ctx.shadowColor="rgba(0,0,0,.85)";
+     ctx.shadowBlur=3;
+     for(let value=10;value<=90;value+=10){
+       const p=value/100,x=p*w,y=p*h;
+       ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();
+       ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+     }
+     ctx.setLineDash([]);ctx.shadowBlur=0;
+     ctx.font="bold 13px Arial,sans-serif";
+     ctx.textAlign="center";ctx.textBaseline="middle";
+     for(let value=10;value<=90;value+=10){
+       const p=value/100,x=p*w,y=p*h,label=String(value);
+       const tw=ctx.measureText(label).width+12;
+       ctx.fillStyle="rgba(5,16,11,.92)";ctx.fillRect(x-tw/2,5,tw,22);
+       ctx.strokeStyle="rgba(255,226,150,.9)";ctx.lineWidth=1;ctx.strokeRect(x-tw/2,5,tw,22);
+       ctx.fillStyle="#fff0bd";ctx.fillText(label,x,16);
+       ctx.fillStyle="rgba(5,16,11,.92)";ctx.fillRect(5,y-11,28,22);
+       ctx.strokeStyle="rgba(255,226,150,.9)";ctx.strokeRect(5,y-11,28,22);
+       ctx.fillStyle="#fff0bd";ctx.fillText(label,19,y);
+     }
+     ctx.font="bold 12px Arial,sans-serif";ctx.textAlign="right";ctx.fillStyle="#fff0bd";
+     ctx.fillText("LON →",w-10,17);
+     ctx.save();ctx.translate(17,h-10);ctx.rotate(-Math.PI/2);
+     ctx.textAlign="left";ctx.fillText("LAT ↓",0,0);ctx.restore();
    }
-   ctx.setLineDash([]);
-   ctx.shadowBlur=0;
-   ctx.font="bold 13px Arial,sans-serif";
-   ctx.textAlign="center";ctx.textBaseline="middle";
-   for(let value=10;value<=90;value+=10){
-     const p=(value-COORD_MIN)/(COORD_MAX-COORD_MIN);
-     const x=p*w,y=p*h;
-     const label=String(value);
-     // Longitude numbers run left to right along the top edge.
-     const tw=ctx.measureText(label).width+12;
-     ctx.fillStyle="rgba(5,16,11,.92)";
-     ctx.fillRect(x-tw/2,5,tw,22);
-     ctx.strokeStyle="rgba(255,226,150,.9)";ctx.lineWidth=1;
-     ctx.strokeRect(x-tw/2,5,tw,22);
-     ctx.fillStyle="#fff0bd";ctx.fillText(label,x,16);
-     // Latitude numbers run top to bottom along the left edge.
-     ctx.fillStyle="rgba(5,16,11,.92)";
-     ctx.fillRect(5,y-11,28,22);
-     ctx.strokeStyle="rgba(255,226,150,.9)";ctx.strokeRect(5,y-11,28,22);
-     ctx.fillStyle="#fff0bd";ctx.fillText(label,19,y);
-   }
-   // Axis direction labels.
-   ctx.font="bold 12px Arial,sans-serif";
-   ctx.textAlign="right";ctx.fillStyle="#fff0bd";
-   ctx.fillText("LON →",w-10,17);
-   ctx.save();ctx.translate(17,h-10);ctx.rotate(-Math.PI/2);
-   ctx.textAlign="left";ctx.fillText("LAT ↓",0,0);ctx.restore();
-
    if(selectedPoint){
      const px=selectedPoint.lon/100*w,py=selectedPoint.lat/100*h;
      ctx.shadowColor="#000";ctx.shadowBlur=5;
