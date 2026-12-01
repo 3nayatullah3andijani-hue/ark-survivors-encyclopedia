@@ -10,58 +10,147 @@ function renderResources(){let icons={metal:"⛏️",crystal:"💎",obsidian:"�
 $("#creatureSearch").addEventListener("input",renderCreatures);$("#clearSearch").addEventListener("click",()=>{$("#creatureSearch").value="";renderCreatures();$("#creatureSearch").focus()});
 load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعدة البيانات. تأكد من تشغيل الموقع عبر خادم محلي.</p>"});
 
-// Interactive map with calibrated GPS coordinate grid (The Island ASE).
+// The Island ASE map: calibrated coordinate grid, labels, pointer readout and map pin.
 (()=>{
- const viewport=document.getElementById("mapViewport"), img=document.getElementById("islandMap"), stage=document.getElementById("mapStage");
- const readout=document.getElementById("mapCoordinates"), marker=document.getElementById("coordinateMarker");
- if(!viewport||!img||!stage)return;
- let scale=1,x=0,y=0,drag=false,moved=false,sx=0,sy=0,ox=0,oy=0,selected=null;
- const COORD_MIN=7.2, COORD_MAX=92.8;
+ const viewport=document.getElementById("mapViewport");
+ const stage=document.getElementById("mapStage");
+ const img=document.getElementById("islandMap");
+ const grid=document.getElementById("coordinateGrid");
+ const readout=document.getElementById("mapCoordinates");
+ if(!viewport||!stage||!img||!grid)return;
+
+ // Official ARK Community Wiki map bounds for The Island.
+ const MIN_COORD=7.2, MAX_COORD=92.8, RANGE=MAX_COORD-MIN_COORD;
+ const pct=value=>((value-MIN_COORD)/RANGE)*100;
+ let scale=1,offsetX=0,offsetY=0,dragging=false,moved=false;
+ let downX=0,downY=0,startX=0,startY=0,selectedPoint=null;
+
+ // Build visible, high-contrast HTML grid labels instead of SVG text.
+ grid.replaceChildren();
+ for(let value=10;value<=90;value+=10){
+   const p=pct(value);
+   const vertical=document.createElement("span");
+   vertical.className="grid-line grid-line-vertical";
+   vertical.style.left=p+"%";
+   grid.appendChild(vertical);
+
+   const horizontal=document.createElement("span");
+   horizontal.className="grid-line grid-line-horizontal";
+   horizontal.style.top=p+"%";
+   grid.appendChild(horizontal);
+
+   const longitudeLabel=document.createElement("span");
+   longitudeLabel.className="grid-label grid-label-longitude";
+   longitudeLabel.style.left=p+"%";
+   longitudeLabel.textContent=String(value);
+   grid.appendChild(longitudeLabel);
+
+   const latitudeLabel=document.createElement("span");
+   latitudeLabel.className="grid-label grid-label-latitude";
+   latitudeLabel.style.top=p+"%";
+   latitudeLabel.textContent=String(value);
+   grid.appendChild(latitudeLabel);
+ }
+
+ const fitStage=()=>{
+   const size=Math.max(1,Math.floor(Math.min(viewport.clientWidth,viewport.clientHeight,900)));
+   stage.style.width=size+"px";
+   stage.style.height=size+"px";
+   paint();
+ };
  const paint=()=>{
-   stage.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
-   document.getElementById("zoomValue").textContent=Math.round(scale*100)+"%";
+   stage.style.transform=`translate(-50%, -50%) translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+   const zoomValue=document.getElementById("zoomValue");
+   if(zoomValue)zoomValue.textContent=Math.round(scale*100)+"%";
  };
  const coordinateAt=(clientX,clientY)=>{
-   const r=stage.getBoundingClientRect();
-   const px=(clientX-r.left)/r.width, py=(clientY-r.top)/r.height;
+   const rect=stage.getBoundingClientRect();
+   if(!rect.width||!rect.height)return null;
+   const px=(clientX-rect.left)/rect.width;
+   const py=(clientY-rect.top)/rect.height;
    if(px<0||px>1||py<0||py>1)return null;
-   return {px,py,lat:COORD_MIN+py*(COORD_MAX-COORD_MIN),lon:COORD_MIN+px*(COORD_MAX-COORD_MIN)};
+   return {
+     px,py,
+     lat:MIN_COORD+py*RANGE,
+     lon:MIN_COORD+px*RANGE
+   };
  };
- const formatCoord=p=>`LAT ${p.lat.toFixed(1)}  |  LON ${p.lon.toFixed(1)}`;
- const showHover=e=>{
-   const p=coordinateAt(e.clientX,e.clientY);
-   if(p&&readout)readout.textContent="المؤشر: "+formatCoord(p)+" · انقر لتثبيت النقطة";
- };
- const setPin=p=>{
-   if(!p)return;
-   selected=p;
-   marker.style.display="block";
-   marker.setAttribute("transform",`translate(${p.px*1000} ${p.py*1000})`);
-   if(readout)readout.textContent="الإحداثيات المحددة: "+formatCoord(p);
+ const formatPoint=p=>`LAT ${p.lat.toFixed(1)}  |  LON ${p.lon.toFixed(1)}`;
+ const setMarker=p=>{
+   selectedPoint=p;
+   let marker=document.getElementById("coordinateMarker");
+   if(!marker){
+     marker=document.createElement("span");
+     marker.id="coordinateMarker";
+     marker.className="coordinate-marker";
+     marker.innerHTML="<i></i><b></b>";
+     stage.appendChild(marker);
+   }
+   marker.style.left=(p.px*100)+"%";
+   marker.style.top=(p.py*100)+"%";
+   marker.hidden=false;
+   if(readout)readout.textContent="الإحداثيات المحددة: "+formatPoint(p);
  };
  const zoom=(factor,cx=viewport.clientWidth/2,cy=viewport.clientHeight/2)=>{
-   const next=Math.max(.35,Math.min(5,scale*factor)),ratio=next/scale;
-   x=cx-(cx-x)*ratio;y=cy-(cy-y)*ratio;scale=next;paint();
+   const next=Math.max(.4,Math.min(5,scale*factor));
+   const ratio=next/scale;
+   const centerX=viewport.clientWidth/2+offsetX;
+   const centerY=viewport.clientHeight/2+offsetY;
+   offsetX=cx-(cx-centerX)*ratio-viewport.clientWidth/2;
+   offsetY=cy-(cy-centerY)*ratio-viewport.clientHeight/2;
+   scale=next;
+   paint();
  };
+
  document.getElementById("zoomIn")?.addEventListener("click",()=>zoom(1.25));
  document.getElementById("zoomOut")?.addEventListener("click",()=>zoom(.8));
- document.getElementById("mapReset")?.addEventListener("click",()=>{scale=1;x=0;y=0;paint();});
- viewport.addEventListener("wheel",e=>{e.preventDefault();const r=viewport.getBoundingClientRect();zoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top);},{passive:false});
- viewport.addEventListener("pointerdown",e=>{drag=true;moved=false;viewport.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=x;oy=y;viewport.classList.add("dragging");});
- viewport.addEventListener("pointermove",e=>{
-   showHover(e);
-   if(!drag)return;
-   if(Math.abs(e.clientX-sx)>3||Math.abs(e.clientY-sy)>3)moved=true;
-   if(moved){x=ox+e.clientX-sx;y=oy+e.clientY-sy;paint();}
+ document.getElementById("mapReset")?.addEventListener("click",()=>{
+   scale=1;offsetX=0;offsetY=0;paint();
+   if(selectedPoint&&readout)readout.textContent="الإحداثيات المحددة: "+formatPoint(selectedPoint);
  });
- const stop=e=>{
-   if(drag&&!moved){const p=coordinateAt(e.clientX,e.clientY);if(p)setPin(p);}
-   drag=false;viewport.classList.remove("dragging");
+ viewport.addEventListener("wheel",event=>{
+   event.preventDefault();
+   const rect=viewport.getBoundingClientRect();
+   zoom(event.deltaY<0?1.15:.87,event.clientX-rect.left,event.clientY-rect.top);
+ },{passive:false});
+ viewport.addEventListener("pointerdown",event=>{
+   dragging=true;moved=false;
+   viewport.setPointerCapture(event.pointerId);
+   downX=event.clientX;downY=event.clientY;
+   startX=offsetX;startY=offsetY;
+   viewport.classList.add("dragging");
+ });
+ viewport.addEventListener("pointermove",event=>{
+   if(dragging){
+     if(Math.abs(event.clientX-downX)>3||Math.abs(event.clientY-downY)>3)moved=true;
+     if(moved){
+       offsetX=startX+event.clientX-downX;
+       offsetY=startY+event.clientY-downY;
+       paint();
+     }
+     return;
+   }
+   const p=coordinateAt(event.clientX,event.clientY);
+   if(p&&readout)readout.textContent="المؤشر: "+formatPoint(p)+" · انقر لتثبيت النقطة";
+ });
+ const stopDrag=event=>{
+   if(dragging&&!moved){
+     const p=coordinateAt(event.clientX,event.clientY);
+     if(p)setMarker(p);
+   }
+   dragging=false;
+   viewport.classList.remove("dragging");
  };
- viewport.addEventListener("pointerup",stop);viewport.addEventListener("pointercancel",()=>{drag=false;viewport.classList.remove("dragging");});
- viewport.addEventListener("pointerleave",()=>{if(!drag&&selected&&readout)readout.textContent="الإحداثيات المحددة: "+formatCoord(selected);});
- img.addEventListener("load",()=>{if(img.naturalWidth&&img.naturalHeight)stage.style.aspectRatio=`${img.naturalWidth} / ${img.naturalHeight}`;});
- paint();
+ viewport.addEventListener("pointerup",stopDrag);
+ viewport.addEventListener("pointercancel",()=>{
+   dragging=false;viewport.classList.remove("dragging");
+ });
+ viewport.addEventListener("pointerleave",()=>{
+   if(!dragging&&selectedPoint&&readout)readout.textContent="الإحداثيات المحددة: "+formatPoint(selectedPoint);
+ });
+ window.addEventListener("resize",fitStage);
+ img.addEventListener("load",fitStage);
+ fitStage();
 })();
  
 // Verified base torpor per hit at 100% weapon damage (body hit).
