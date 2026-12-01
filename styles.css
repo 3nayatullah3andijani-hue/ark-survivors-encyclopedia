@@ -123,3 +123,10 @@
 .map-stage>.coordinate-grid{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;pointer-events:none}
 .map-coordinates{display:block;min-height:24px;padding:12px 14px;margin-top:10px;border:1px solid #91a67a;border-radius:9px;background:#0b1713;color:#fff2c4;font-size:14px;font-weight:700;line-height:1.8;text-align:center;font-variant-numeric:tabular-nums}
 @media(max-width:760px){.map-viewport{min-height:320px;height:58vh}.map-stage{width:320px;height:320px}}
+
+/* v1.5.6 — use one image that already includes its coordinate grid */
+.map-stage{position:absolute;left:50%;top:50%;width:600px;height:425px;translate:none;transform:translate(-50%,-50%);transform-origin:center center;overflow:visible;will-change:transform}
+.map-stage>img{position:absolute;inset:0;z-index:1;width:100%;height:100%;max-width:none;display:block;object-fit:contain;background:#101c16;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.map-viewport{position:relative;display:block;isolation:isolate}
+.map-coordinates,.coordinate-grid,.coordinate-axis,.coordinate-marker,.grid-label,.grid-line{display:none!important}
+@media(max-width:760px){.map-viewport{min-height:320px;height:58vh}.map-stage{width:320px;height:227px}}
