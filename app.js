@@ -68,22 +68,28 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  const getResource=id=>resourceData?.resources.find(r=>r.id===id);
  const getSpawnGroup=id=>spawnData?.groups.find(g=>g.id===id);
  function updateInfo(message){if(info)info.textContent=message;}
+ const resourceIcons={
+  metal:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20 7 10 14 4 24 7 29 16 24 26 13 29 6 25Z" fill="#77828b" stroke="#20282d" stroke-width="1.5" stroke-linejoin="round"/><path d="m7 10 9 5 8-8-10-3Z" fill="#c0c7cb"/><path d="m16 15 8-8 5 9-13 1-3 12-7-4Z" fill="#929da4"/><path d="m16 15 13 1-5 10-11 3Z" fill="#535e65"/><path d="m7 10 9 5-3 14-7-4Z" fill="#68747c"/></svg>`,
+  crystal:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m5 25 5-17 5 8-2 13Z" fill="#5bb9d1" stroke="#173c4b" stroke-width="1.2"/><path d="m12 28 3-23 7 12-3 12Z" fill="#a9eafa" stroke="#315a75" stroke-width="1.2"/><path d="m19 28 3-15 5 7-3 8Z" fill="#6c9dd4" stroke="#273f68" stroke-width="1.2"/><path d="m10 8 5 8-5 9Z" fill="#d8fbff"/><path d="m15 5 7 12-7-1Z" fill="#e5fdff"/></svg>`,
+  obsidian:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22 9 8 17 3 28 11 26 24 17 29 7 27Z" fill="#202329" stroke="#08090d" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 8 8-5 1 13-8 7-6-1Z" fill="#4b4a57"/><path d="m17 3 11 8-10 5Z" fill="#777286"/><path d="m18 16 10-5-2 13-9 5Z" fill="#30303c"/><path d="m10 23 8-7-1 13-10-2Z" fill="#11141a"/></svg>`,
+  oil:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C13 9 6 16 6 21a10 10 0 0 0 20 0C26 16 19 9 16 3Z" fill="#242b2c" stroke="#080d0e" stroke-width="1.5"/><path d="M16 7c-2 5-6 10-6 14 0 3 2 5 5 6-5-1-7-4-7-7 0-4 5-10 8-13Z" fill="#737c78"/><path d="M18 12c2 3 4 6 4 9 0 2-1 3-2 4 4-1 5-4 4-7-1-2-3-5-6-6Z" fill="#111718"/></svg>`,
+  pearls:`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="20" r="7" fill="#e7e5d9" stroke="#9d9e9a" stroke-width="1"/><circle cx="21" cy="20" r="7" fill="#f7f4e9" stroke="#aaa99e" stroke-width="1"/><circle cx="16" cy="10" r="7" fill="#fffdf2" stroke="#b8b5a8" stroke-width="1"/><path d="M11 7a5 5 0 0 1 6-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M17 17a4 4 0 0 1 5 0" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>`
+ };
  function drawResources(){
   resourceOverlay.innerHTML="";
   if(!resourceData)return;
   resourceData.resources.filter(r=>activeResources.has(r.id)).forEach(resource=>{
    resource.points.forEach(point=>{
-    const g=document.createElementNS("http://www.w3.org/2000/svg","g");
-    g.setAttribute("class","resource-marker resource-"+resource.id);
-    g.setAttribute("transform","translate("+point.lon+" "+point.lat+")");
-    g.dataset.resource=resource.id;g.dataset.lat=point.lat;g.dataset.lon=point.lon;
-    const title=document.createElementNS("http://www.w3.org/2000/svg","title");
-    title.textContent=resource.ar+" — خط العرض "+point.lat+" · خط الطول "+point.lon;
-    const halo=document.createElementNS("http://www.w3.org/2000/svg","circle");
-    halo.setAttribute("r","1.15");halo.setAttribute("class","resource-halo");
-    const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");
-    dot.setAttribute("r","0.58");dot.setAttribute("class","resource-dot");
-    g.append(title,halo,dot);resourceOverlay.appendChild(g);
+    const marker=document.createElement("button");
+    marker.type="button";
+    marker.className="resource-marker resource-"+resource.id;
+    marker.style.left=point.lon+"%";
+    marker.style.top=point.lat+"%";
+    marker.dataset.resource=resource.id;marker.dataset.lat=point.lat;marker.dataset.lon=point.lon;
+    marker.setAttribute("aria-label",resource.ar+" — خط العرض "+point.lat+"، خط الطول "+point.lon);
+    marker.title=resource.ar+" — "+point.lat+", "+point.lon;
+    marker.innerHTML=resourceIcons[resource.id]||"";
+    resourceOverlay.appendChild(marker);
    });
   });
  }
@@ -131,9 +137,9 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
     allToggle.indeterminate=activeResources.size>0&&activeResources.size<resourceData.resources.length;
     drawResources();
    });
-   const swatch=document.createElement("span");swatch.className="layer-swatch";swatch.style.backgroundColor=colors[resource.id]||"#fff";
+   const icon=document.createElement("span");icon.className="resource-layer-icon";icon.innerHTML=resourceIcons[resource.id]||"";
    const text=document.createElement("span");text.textContent=resource.ar+" ("+resource.points.length+")";
-   label.append(input,swatch,text);resourceHost.appendChild(label);
+   label.append(input,icon,text);resourceHost.appendChild(label);
   });
   allToggle.addEventListener("change",()=>{
    activeResources.clear();
