@@ -49,70 +49,145 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  paint();
 })();
 
-// The Island resource GPS layers.
+// The Island resource GPS and official ASE spawn-zone layers.
 (async()=>{
- const host=document.getElementById("resourceLayerToggles");
+ const resourceHost=document.getElementById("resourceLayerToggles");
  const overlay=document.getElementById("mapOverlay");
+ const resourceOverlay=document.getElementById("resourceOverlay");
+ const spawnOverlay=document.getElementById("spawnOverlay");
  const allToggle=document.getElementById("allResourceLayers");
+ const spawnToggle=document.getElementById("spawnZoneToggle");
+ const spawnSelect=document.getElementById("spawnGroupSelect");
  const info=document.getElementById("mapPointInfo");
  const viewport=document.getElementById("mapViewport");
- if(!host||!overlay||!allToggle||!viewport)return;
+ if(!resourceHost||!overlay||!resourceOverlay||!spawnOverlay||!allToggle||!viewport)return;
  const colors={metal:"#e5c36b",crystal:"#7bd9f2",obsidian:"#be9bff",oil:"#f29b59",pearls:"#74e0c0"};
+ const spawnColors={land:"#e9c46a",water:"#63c9dc",caves:"#e58e70",special:"#c59bea"};
+ const activeResources=new Set();
+ let resourceData=null,spawnData=null,spawnEnabled=false,selectedSpawnGroup="";
+ const getResource=id=>resourceData?.resources.find(r=>r.id===id);
+ const getSpawnGroup=id=>spawnData?.groups.find(g=>g.id===id);
+ function updateInfo(message){if(info)info.textContent=message;}
+ function drawResources(){
+  resourceOverlay.innerHTML="";
+  if(!resourceData)return;
+  resourceData.resources.filter(r=>activeResources.has(r.id)).forEach(resource=>{
+   resource.points.forEach(point=>{
+    const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+    g.setAttribute("class","resource-marker resource-"+resource.id);
+    g.setAttribute("transform","translate("+point.lon+" "+point.lat+")");
+    g.dataset.resource=resource.id;g.dataset.lat=point.lat;g.dataset.lon=point.lon;
+    const title=document.createElementNS("http://www.w3.org/2000/svg","title");
+    title.textContent=resource.ar+" — خط العرض "+point.lat+" · خط الطول "+point.lon;
+    const halo=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    halo.setAttribute("r","1.15");halo.setAttribute("class","resource-halo");
+    const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    dot.setAttribute("r","0.58");dot.setAttribute("class","resource-dot");
+    g.append(title,halo,dot);resourceOverlay.appendChild(g);
+   });
+  });
+ }
+ function drawSpawnZones(){
+  spawnOverlay.innerHTML="";
+  if(!spawnData||!spawnEnabled||!selectedSpawnGroup)return;
+  const group=getSpawnGroup(selectedSpawnGroup);
+  if(!group)return;
+  const color=spawnColors[group.category]||"#fff";
+  group.zones.forEach((zone,index)=>{
+   const shape=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+   shape.setAttribute("class","spawn-zone spawn-"+group.category);
+   shape.setAttribute("points",zone.lon1+","+zone.lat1+" "+zone.lon2+","+zone.lat1+" "+zone.lon2+","+zone.lat2+" "+zone.lon1+","+zone.lat2);
+   shape.style.setProperty("--spawn-color",color);
+   shape.dataset.group=group.id;shape.dataset.lat=zone.lat;shape.dataset.lon=zone.lon;
+   shape.dataset.zone="نطاق "+(index+1);
+   const title=document.createElementNS("http://www.w3.org/2000/svg","title");
+   title.textContent=group.label+" — مركز المنطقة: "+zone.lat+", "+zone.lon;
+   shape.appendChild(title);spawnOverlay.appendChild(shape);
+  });
+  group.points.forEach((point,index)=>{
+   const circle=document.createElementNS("http://www.w3.org/2000/svg","circle");
+   circle.setAttribute("class","spawn-point spawn-"+group.category);
+   circle.setAttribute("cx",point.lon);circle.setAttribute("cy",point.lat);circle.setAttribute("r","0.48");
+   circle.style.setProperty("--spawn-color",color);
+   circle.dataset.group=group.id;circle.dataset.lat=point.lat;circle.dataset.lon=point.lon;
+   circle.dataset.zone="نقطة "+(index+1);
+   const title=document.createElementNS("http://www.w3.org/2000/svg","title");
+   title.textContent=group.label+" — إحداثيات: "+point.lat+", "+point.lon;
+   circle.appendChild(title);spawnOverlay.appendChild(circle);
+  });
+ }
  try{
-   const data=await fetch("data/map_resources.json").then(r=>{if(!r.ok)throw new Error("map data unavailable");return r.json();});
-   const active=new Set();
-   const getResource=id=>data.resources.find(r=>r.id===id);
-   function draw(){
-     overlay.innerHTML="";
-     data.resources.filter(r=>active.has(r.id)).forEach(resource=>{
-       resource.points.forEach((point,index)=>{
-         const g=document.createElementNS("http://www.w3.org/2000/svg","g");
-         g.setAttribute("class",`resource-marker resource-${resource.id}`);
-         g.setAttribute("transform",`translate(${point.lon} ${point.lat})`);
-         g.dataset.resource=resource.id;g.dataset.lat=point.lat;g.dataset.lon=point.lon;
-         const title=document.createElementNS("http://www.w3.org/2000/svg","title");
-         title.textContent=`${resource.ar} — خط العرض ${point.lat} · خط الطول ${point.lon}`;
-         const halo=document.createElementNS("http://www.w3.org/2000/svg","circle");
-         halo.setAttribute("r","1.15");halo.setAttribute("class","resource-halo");
-         const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");
-         dot.setAttribute("r","0.58");dot.setAttribute("class","resource-dot");
-         g.append(title,halo,dot);overlay.appendChild(g);
-       });
-     });
+  const loaded=await Promise.all([
+   fetch("data/map_resources.json").then(r=>{if(!r.ok)throw new Error("resource map data unavailable");return r.json();}),
+   fetch("data/map_spawn_zones.json").then(r=>{if(!r.ok)throw new Error("spawn map data unavailable");return r.json();})
+  ]);
+  resourceData=loaded[0];spawnData=loaded[1];
+  resourceData.resources.forEach(resource=>{
+   const label=document.createElement("label");label.className="resource-layer-label";
+   const input=document.createElement("input");input.type="checkbox";input.id="resourceLayer-"+resource.id;input.value=resource.id;
+   input.addEventListener("change",()=>{
+    if(input.checked)activeResources.add(resource.id);else activeResources.delete(resource.id);
+    allToggle.checked=activeResources.size===resourceData.resources.length;
+    allToggle.indeterminate=activeResources.size>0&&activeResources.size<resourceData.resources.length;
+    drawResources();
+   });
+   const swatch=document.createElement("span");swatch.className="layer-swatch";swatch.style.backgroundColor=colors[resource.id]||"#fff";
+   const text=document.createElement("span");text.textContent=resource.ar+" ("+resource.points.length+")";
+   label.append(input,swatch,text);resourceHost.appendChild(label);
+  });
+  allToggle.addEventListener("change",()=>{
+   activeResources.clear();
+   if(allToggle.checked)resourceData.resources.forEach(r=>activeResources.add(r.id));
+   resourceHost.querySelectorAll('input[type="checkbox"]').forEach(input=>{input.checked=activeResources.has(input.value);});
+   allToggle.indeterminate=false;drawResources();
+  });
+  if(spawnSelect){
+   spawnData.categories.forEach(category=>{
+    const optgroup=document.createElement("optgroup");optgroup.label=category.label;
+    spawnData.groups.filter(g=>g.category===category.id).forEach(group=>{
+     const option=document.createElement("option");option.value=group.id;
+     option.textContent=group.label+" — "+group.zones.length+" نطاق / "+group.points.length+" نقطة";
+     optgroup.appendChild(option);
+    });
+    if(optgroup.children.length)spawnSelect.appendChild(optgroup);
+   });
+   spawnSelect.disabled=!spawnEnabled;
+   spawnSelect.addEventListener("change",()=>{
+    selectedSpawnGroup=spawnSelect.value;drawSpawnZones();
+    const group=getSpawnGroup(selectedSpawnGroup);
+    if(group)updateInfo(group.label+": "+group.zones.length+" نطاق Spawn و"+group.points.length+" نقطة. اختر منطقة لعرض إحداثيات مركزها.");
+   });
+  }
+  spawnToggle?.addEventListener("change",()=>{
+   spawnEnabled=spawnToggle.checked;
+   if(spawnSelect)spawnSelect.disabled=!spawnEnabled;
+   if(!spawnEnabled){
+    selectedSpawnGroup="";if(spawnSelect)spawnSelect.value="";
+    drawSpawnZones();updateInfo("تم إخفاء مناطق الظهور.");
+   }else if(spawnSelect&&!spawnSelect.value){
+    const first=spawnSelect.querySelector("option");
+    if(first&&first.value==="")first.remove();
+    spawnSelect.selectedIndex=0;
+    spawnSelect.dispatchEvent(new Event("change"));
    }
-   data.resources.forEach(resource=>{
-     const label=document.createElement("label");
-     label.className="resource-layer-label";
-     const input=document.createElement("input");
-     input.type="checkbox";input.id="resourceLayer-"+resource.id;input.value=resource.id;
-     input.addEventListener("change",()=>{
-       input.checked?active.add(resource.id):active.delete(resource.id);
-       allToggle.checked=active.size===data.resources.length;
-       allToggle.indeterminate=active.size>0&&active.size<data.resources.length;
-       draw();
-     });
-     const swatch=document.createElement("span");
-     swatch.className="layer-swatch";swatch.style.backgroundColor=colors[resource.id]||"#fff";
-     const text=document.createElement("span");
-     text.textContent=`${resource.ar} (${resource.points.length})`;
-     label.append(input,swatch,text);host.appendChild(label);
-   });
-   allToggle.addEventListener("change",()=>{
-     active.clear();
-     if(allToggle.checked)data.resources.forEach(r=>active.add(r.id));
-     host.querySelectorAll('input[type="checkbox"]').forEach(input=>{input.checked=active.has(input.value);});
-     allToggle.indeterminate=false;draw();
-   });
-   viewport.addEventListener("click",event=>{
-     const marker=event.target.closest?.(".resource-marker");
-     if(!marker||!info)return;
-     const resource=getResource(marker.dataset.resource);
-     info.textContent=`${resource?.ar||"مورد"} — خط العرض: ${marker.dataset.lat} · خط الطول: ${marker.dataset.lon}`;
-   });
-   if(info)info.textContent=`جاهز: ${data.totalPoints} موقعًا ضمن ${data.resources.length} فئات. فعّل طبقة ثم اختر علامة لقراءة الإحداثيات.`;
+  });
+  viewport.addEventListener("click",event=>{
+   const marker=event.target.closest?.(".resource-marker");
+   if(marker){
+    const resource=getResource(marker.dataset.resource);
+    updateInfo((resource?.ar||"مورد")+" — خط العرض: "+marker.dataset.lat+" · خط الطول: "+marker.dataset.lon);
+    return;
+   }
+   const zone=event.target.closest?.(".spawn-zone,.spawn-point");
+   if(zone){
+    const group=getSpawnGroup(zone.dataset.group);
+    updateInfo((group?.label||"منطقة ظهور")+" — "+zone.dataset.zone+" · مركز المنطقة: خط العرض "+zone.dataset.lat+" · خط الطول "+zone.dataset.lon+". هذا نطاق Spawn وليس ضمانًا لوجود مخلوق حاليًا.");
+   }
+  });
+  updateInfo("جاهز: "+resourceData.totalPoints+" موقع موارد و"+spawnData.totals.spawnVolumes+" نطاق ظهور ضمن "+spawnData.totals.activeGroups+" مجموعة Spawn من بيانات ASE.");
  }catch(error){
-   if(info)info.textContent="تعذر تحميل بيانات مواقع الموارد. حدّث الصفحة وحاول مرة أخرى.";
-   console.error(error);
+  updateInfo("تعذر تحميل بيانات طبقات الخريطة. حدّث الصفحة وحاول مرة أخرى.");
+  console.error(error);
  }
 })();
 
