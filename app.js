@@ -10,112 +10,57 @@ function renderResources(){let icons={metal:"⛏️",crystal:"💎",obsidian:"�
 $("#creatureSearch").addEventListener("input",renderCreatures);$("#clearSearch").addEventListener("click",()=>{$("#creatureSearch").value="";renderCreatures();$("#creatureSearch").focus()});
 load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعدة البيانات. تأكد من تشغيل الموقع عبر خادم محلي.</p>"});
 
-// The Island (ASE): draw the coordinate grid into a canvas tied to the map image.
+// The Island image with its coordinates baked into the original map artwork.
 (()=>{
  const viewport=document.getElementById("mapViewport");
  const stage=document.getElementById("mapStage");
  const img=document.getElementById("islandMap");
- const canvas=document.getElementById("coordinateGrid");
  const readout=document.getElementById("mapCoordinates");
- if(!viewport||!stage||!img||!canvas)return;
+ if(!viewport||!stage||!img)return;
 
- // ARK coordinates on The Island use the full 0–100 map range.
- const COORD_MIN=0, COORD_MAX=100;
- const ctx=canvas.getContext("2d");
- let scale=1,offsetX=0,offsetY=0,dragging=false,moved=false;
- let downX=0,downY=0,startX=0,startY=0,selectedPoint=null;
- let sourceIndex=0;
- const mapSources=[
-  "https://arkforum.de/core/attachment/7318-map-the-island-regions-jpg/",
-  "https://steamuserimages-a.akamaihd.net/ugc/630853620337756810/A3CBBE430A779921D5D3C6B4C60E1113956EA6CE/?ima=fit&imcolor=%23000000&imh=1024&impolicy=Letterbox&imw=1024&letterbox=true",
-  "https://gamepedia.cursecdn.com/arksurvivalevolved_gamepedia/0/04/The_Island_Topographic_Map.jpg",
-  "https://ark.wiki.gg/images/0/04/The_Island_Topographic_Map.jpg",
-  "https://www.bukanier.org/sites/default/files/karte/2025-02/The_Island_Map.jpg"
+ const imageSources=[
+  "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/1de0e073-7fb2-4d3f-83cb-2e4a39c10c7a/dbj6jhk-a2b9fc83-e726-4dfa-a38c-9bf22a1a7532.jpg/v1/fill/w_1024%2Ch_725%2Cq_75%2Cstrp/ark_the_island_map_by_exhumed_by_3xhumed_dbj6jhk-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoiLy91cm4vYXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwib2FpIjpbeyJoZWlnaHQiOiI8PTcyNSIsInBhdGgiOiIvZi8xZGUwZTA3My03ZmIyLTRkM2YtODNjYi0yZTRhMzljMTBjN2EvZGJqNmphaGstYTJiOWZjODMtZTcyNi00ZGZhLWEzOGMtOWJmMjJhMWE3NTMyLmpwZyIsIndpZHRoIjoiPD0xMDI0In1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.JXWUDEHGS_rySJXrW7k60hMMIbaKFX7aNhBTc8_yCpg",
+  "https://i.imgur.com/hORwRLs.jpeg",
+  "https://i.pinimg.com/736x/5a/6d/df/5a6ddf5381f6fbdf078f6ca5c205d198.jpg"
  ];
- img.referrerPolicy="no-referrer";
- img.addEventListener("load",()=>{
-   sourceIndex=mapSources.indexOf(img.currentSrc||img.src);
-   if(readout)readout.textContent="تم تحميل صورة الخريطة. حرّك المؤشر لقراءة LAT / LON، أو انقر لتثبيت نقطة.";
-   fitStage();
- });
- img.addEventListener("error",()=>{
-   sourceIndex++;
-   if(sourceIndex<mapSources.length){img.src=mapSources[sourceIndex];return;}
-   img.alt="تعذر تحميل صورة الخريطة من المصادر البديلة.";
-   if(readout)readout.textContent="تعذر تحميل صورة الخريطة من جميع المصادر. أرسل هذه الرسالة للدعم.";
- });
- if(img.complete && img.naturalWidth===0){sourceIndex=1;img.src=mapSources[sourceIndex];}
- const drawGrid=()=>{
-   const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
-   const dpr=Math.max(1,window.devicePixelRatio||1);
-   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-   canvas.style.width=w+"px";canvas.style.height=h+"px";
-   ctx.setTransform(dpr,0,0,dpr,0,0);
-   ctx.clearRect(0,0,w,h);
-   ctx.save();
-   const source=img.currentSrc||img.src;
-   const hasEmbeddedGrid=/steamuserimages|bukanier/.test(source);
-   if(!hasEmbeddedGrid){
-     ctx.strokeStyle="rgba(255,242,190,.78)";
-     ctx.lineWidth=1.25;
-     ctx.setLineDash([6,5]);
-     ctx.shadowColor="rgba(0,0,0,.85)";
-     ctx.shadowBlur=3;
-     for(let value=10;value<=90;value+=10){
-       const p=value/100,x=p*w,y=p*h;
-       ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();
-       ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
-     }
-     ctx.setLineDash([]);ctx.shadowBlur=0;
-     ctx.font="bold 13px Arial,sans-serif";
-     ctx.textAlign="center";ctx.textBaseline="middle";
-     for(let value=10;value<=90;value+=10){
-       const p=value/100,x=p*w,y=p*h,label=String(value);
-       const tw=ctx.measureText(label).width+12;
-       ctx.fillStyle="rgba(5,16,11,.92)";ctx.fillRect(x-tw/2,5,tw,22);
-       ctx.strokeStyle="rgba(255,226,150,.9)";ctx.lineWidth=1;ctx.strokeRect(x-tw/2,5,tw,22);
-       ctx.fillStyle="#fff0bd";ctx.fillText(label,x,16);
-       ctx.fillStyle="rgba(5,16,11,.92)";ctx.fillRect(5,y-11,28,22);
-       ctx.strokeStyle="rgba(255,226,150,.9)";ctx.strokeRect(5,y-11,28,22);
-       ctx.fillStyle="#fff0bd";ctx.fillText(label,19,y);
-     }
-     ctx.font="bold 12px Arial,sans-serif";ctx.textAlign="right";ctx.fillStyle="#fff0bd";
-     ctx.fillText("LON →",w-10,17);
-     ctx.save();ctx.translate(17,h-10);ctx.rotate(-Math.PI/2);
-     ctx.textAlign="left";ctx.fillText("LAT ↓",0,0);ctx.restore();
-   }
-   if(selectedPoint){
-     const px=selectedPoint.lon/100*w,py=selectedPoint.lat/100*h;
-     ctx.shadowColor="#000";ctx.shadowBlur=5;
-     ctx.strokeStyle="#ffe05e";ctx.fillStyle="rgba(255,224,94,.22)";ctx.lineWidth=3;
-     ctx.beginPath();ctx.arc(px,py,10,0,Math.PI*2);ctx.fill();ctx.stroke();
-     ctx.beginPath();ctx.moveTo(px-18,py);ctx.lineTo(px+18,py);
-     ctx.moveTo(px,py-18);ctx.lineTo(px,py+18);ctx.stroke();
-   }
-   ctx.restore();
- };
+ let sourceIndex=-1,scale=1,offsetX=0,offsetY=0,dragging=false,moved=false;
+ let downX=0,downY=0,startX=0,startY=0;
+
  const fitStage=()=>{
-   const size=Math.max(1,Math.floor(Math.min(viewport.clientWidth,viewport.clientHeight,900)));
-   stage.style.width=size+"px";stage.style.height=size+"px";
-   drawGrid();paint();
+   const ratio=(img.naturalWidth&&img.naturalHeight)?img.naturalWidth/img.naturalHeight:(1024/725);
+   let width=Math.min(viewport.clientWidth,900);
+   let height=width/ratio;
+   const maxHeight=Math.max(260,viewport.clientHeight-24);
+   if(height>maxHeight){height=maxHeight;width=height*ratio;}
+   stage.style.width=Math.round(width)+"px";
+   stage.style.height=Math.round(height)+"px";
+   paint();
  };
  const paint=()=>{
    stage.style.transform=`translate(-50%,-50%) translate(${offsetX}px,${offsetY}px) scale(${scale})`;
    const z=document.getElementById("zoomValue");
    if(z)z.textContent=Math.round(scale*100)+"%";
  };
- const coordinateAt=(clientX,clientY)=>{
-   const rect=stage.getBoundingClientRect();
-   if(!rect.width||!rect.height)return null;
-   const px=(clientX-rect.left)/rect.width,py=(clientY-rect.top)/rect.height;
-   if(px<0||px>1||py<0||py>1)return null;
-   return {lat:COORD_MIN+py*(COORD_MAX-COORD_MIN),lon:COORD_MIN+px*(COORD_MAX-COORD_MIN)};
+ const loadNextImage=()=>{
+   sourceIndex++;
+   if(sourceIndex>=imageSources.length){
+     img.removeAttribute("src");
+     img.alt="تعذر تحميل صورة الخريطة من المصادر المتاحة. أعد المحاولة لاحقًا.";
+     if(readout)readout.textContent="تعذر تحميل صورة الخريطة. أرسل لنا لقطة لهذه الرسالة.";
+     return;
+   }
+   img.src=imageSources[sourceIndex];
  };
- const formatPoint=p=>`LAT ${p.lat.toFixed(1)}  |  LON ${p.lon.toFixed(1)}`;
- const setPoint=p=>{
-   selectedPoint=p;drawGrid();
-   if(readout)readout.textContent="الإحداثيات المحددة: "+formatPoint(p);
- };
+ img.referrerPolicy="no-referrer";
+ img.addEventListener("load",()=>{
+   fitStage();
+   if(readout)readout.textContent="تم تحميل خريطة The Island مع الإحداثيات المطبوعة على الصورة.";
+ });
+ img.addEventListener("error",loadNextImage);
+
+ // Attach load/error handlers before assigning src to avoid missing fast failures.
+ loadNextImage();
+
  const zoom=(factor,cx=viewport.clientWidth/2,cy=viewport.clientHeight/2)=>{
    const next=Math.max(.4,Math.min(5,scale*factor)),ratio=next/scale;
    const centerX=viewport.clientWidth/2+offsetX,centerY=viewport.clientHeight/2+offsetY;
@@ -126,11 +71,11 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  document.getElementById("zoomIn")?.addEventListener("click",()=>zoom(1.25));
  document.getElementById("zoomOut")?.addEventListener("click",()=>zoom(.8));
  document.getElementById("mapReset")?.addEventListener("click",()=>{
-   scale=1;offsetX=0;offsetY=0;paint();
-   if(selectedPoint&&readout)readout.textContent="الإحداثيات المحددة: "+formatPoint(selectedPoint);
+   scale=1;offsetX=0;offsetY=0;fitStage();
  });
  viewport.addEventListener("wheel",event=>{
-   event.preventDefault();const r=viewport.getBoundingClientRect();
+   event.preventDefault();
+   const r=viewport.getBoundingClientRect();
    zoom(event.deltaY<0?1.15:.87,event.clientX-r.left,event.clientY-r.top);
  },{passive:false});
  viewport.addEventListener("pointerdown",event=>{
@@ -139,25 +84,14 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
    viewport.classList.add("dragging");
  });
  viewport.addEventListener("pointermove",event=>{
-   if(dragging){
-     if(Math.abs(event.clientX-downX)>3||Math.abs(event.clientY-downY)>3)moved=true;
-     if(moved){offsetX=startX+event.clientX-downX;offsetY=startY+event.clientY-downY;paint();}
-     return;
-   }
-   const p=coordinateAt(event.clientX,event.clientY);
-   if(p&&readout)readout.textContent="المؤشر: "+formatPoint(p)+" · انقر لتثبيت النقطة";
+   if(!dragging)return;
+   if(Math.abs(event.clientX-downX)>3||Math.abs(event.clientY-downY)>3)moved=true;
+   if(moved){offsetX=startX+event.clientX-downX;offsetY=startY+event.clientY-downY;paint();}
  });
- const stop=event=>{
-   if(dragging&&!moved){const p=coordinateAt(event.clientX,event.clientY);if(p)setPoint(p);}
-   dragging=false;viewport.classList.remove("dragging");
- };
+ const stop=()=>{dragging=false;viewport.classList.remove("dragging");};
  viewport.addEventListener("pointerup",stop);
- viewport.addEventListener("pointercancel",()=>{dragging=false;viewport.classList.remove("dragging");});
- viewport.addEventListener("pointerleave",()=>{
-   if(!dragging&&selectedPoint&&readout)readout.textContent="الإحداثيات المحددة: "+formatPoint(selectedPoint);
- });
+ viewport.addEventListener("pointercancel",stop);
  window.addEventListener("resize",fitStage);
- img.addEventListener("load",()=>{fitStage();});
  fitStage();
 })();
  
