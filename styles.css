@@ -157,3 +157,9 @@
 .layer-swatch{width:10px;height:10px;display:inline-block;border-radius:50%;flex:0 0 10px}
 .map-point-info{margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:#0c1712;color:var(--gold);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
 .layer-disabled{opacity:.65}
+
+/* v1.6.1 — ASE spawn zone overlays */
+.spawn-zone{fill:var(--spawn-color);fill-opacity:.13;stroke:var(--spawn-color);stroke-width:.22;stroke-opacity:.9;vector-effect:non-scaling-stroke;pointer-events:all;cursor:pointer}
+.spawn-zone:hover{fill-opacity:.34;stroke-width:.38}
+.spawn-point{fill:var(--spawn-color);stroke:#fff4d7;stroke-width:.3;vector-effect:non-scaling-stroke;pointer-events:all;cursor:pointer}
+.spawn-land{--spawn-color:#e9c46a}.spawn-water{--spawn-color:#63c9dc}.spawn-caves{--spawn-color:#e58e70}.spawn-special{--spawn-color:#c59bea}
