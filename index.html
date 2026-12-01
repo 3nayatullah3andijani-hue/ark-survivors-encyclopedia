@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101a16"><title>موسوعة الناجين | ARK: Survival Evolved</title>
-<link rel="stylesheet" href="styles.css?v=1.5.9">
+<link rel="stylesheet" href="styles.css?v=1.6.0">
 </head>
 <body>
 <header class="top">
@@ -38,10 +38,15 @@
   <aside class="layers">
    <h3>طبقات الخريطة</h3>
    <label><input type="checkbox" checked disabled> التضاريس <small>الخريطة الأساسية</small></label>
-   <label><input type="checkbox" disabled> مواقع الموارد <small>بانتظار ملف نقاط موثق</small></label>
-   <label><input type="checkbox" disabled> الكهوف والآثار <small>بانتظار ملف نقاط موثق</small></label>
-   <label><input type="checkbox" disabled> ظهور المخلوقات <small>بانتظار ملف نقاط موثق</small></label>
-   <p class="layer-note">لم نضف علامات إحداثيات غير متحقق منها. ستُفعّل الطبقات عند إدخال بيانات موثقة خاصة بـ ASE.</p>
+   <div class="layer-group">
+    <b>الموارد</b>
+    <label><input type="checkbox" id="allResourceLayers"> إظهار كل الموارد</label>
+    <div id="resourceLayerToggles"></div>
+   </div>
+   <label class="layer-disabled"><input type="checkbox" disabled> مناطق ظهور الديناصورات <small>المرحلة التالية: ربط مناطق Spawn الخاصة بـ ASE</small></label>
+   <label class="layer-disabled"><input type="checkbox" disabled> الكهوف والآثار <small>تُضاف بعد توثيق طبقاتها</small></label>
+   <p id="mapPointInfo" class="map-point-info">فعّل موردًا ثم اضغط على إحدى علاماته لعرض إحداثيات GPS.</p>
+   <p class="layer-note">النقاط تمثل مواقع عقد الموارد المسجلة في المصدر، وقد تختلف كثافة العقد الفعلية قليلًا داخل العالم.</p>
   </aside>
   <div class="map-panel">
    <div class="map-toolbar">
@@ -50,15 +55,18 @@
     <small>اسحب الخريطة للتحريك · عجلة الفأرة للتكبير</small>
    </div>
    <div id="mapViewport" class="map-viewport" tabindex="0" aria-label="خريطة تفاعلية قابلة للتكبير والتحريك">
-    <img id="islandMap" draggable="false" alt="The Island Topographic Map — خريطة ARK: Survival Evolved الأصلية"
-     src="https://gamepedia.cursecdn.com/arksurvivalevolved_gamepedia/0/04/The_Island_Topographic_Map.jpg"
-     onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://ark.wiki.gg/images/0/04/The_Island_Topographic_Map.jpg';}else{this.alt='تعذر تحميل صورة The Island Topographic Map من المصدرين.';}">
+    <div id="mapContent" class="map-content">
+     <img id="islandMap" draggable="false" alt="The Island Topographic Map — خريطة ARK: Survival Evolved الأصلية"
+      src="https://gamepedia.cursecdn.com/arksurvivalevolved_gamepedia/0/04/The_Island_Topographic_Map.jpg"
+      onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://ark.wiki.gg/images/0/04/The_Island_Topographic_Map.jpg';}else{this.alt='تعذر تحميل صورة The Island Topographic Map من المصدرين.';}">
+     <svg id="mapOverlay" class="map-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="علامات موارد الجزيرة"></svg>
+    </div>
    </div>
-   <p class="map-caption">مصدر الصورة: The_Island_Topographic_Map.jpg — نفس مصدر خريطة النسخة الأولى من الموسوعة.</p>
+   <p class="map-caption">مصدر الصورة: The_Island_Topographic_Map.jpg — نفس خريطة النسخة الأولى. طبقات الموارد تستخدم إحداثيات GPS (خط العرض / خط الطول).</p>
    
   </div>
  </div>
- <p class="notice">هذه الخريطة جغرافية فعلية وليست الرسم التخطيطي السابق. علامات الموارد والكهوف ومناطق الظهور لم تُفعّل بعد لأننا لا نريد وضع نقاط غير دقيقة.</p>
+ <p class="notice">تمت إضافة 219 موقعًا لخمس فئات من الموارد. طبقة ظهور المخلوقات ما زالت قيد الإعداد؛ سنعرض مناطقها حسب بيانات Spawn في ASE، لا كنقاط GPS زائفة.</p>
 </section>
 <section id="calculator" class="page">
  <div class="section-head"><div><span class="eyebrow">أدوات الترويض</span><h2>حاسبة التخدير</h2><p>اختر مخلوقًا وأدخل مستواه. تظهر بيانات الترويض المتاحة تلقائيًا؛ القيم التقريبية موسومة بوضوح، ويمكنك تعديل Torpor يدويًا.</p></div></div>
@@ -101,5 +109,5 @@
 </section>
 </main>
 <footer><div class="brand"><span class="mark">A</span><span><b>موسوعة الناجين</b><small>مشروع مجتمعي غير رسمي</small></span></div><p>ARK: Survival Evolved — The Island</p><p class="muted">غير تابع لـ Studio Wildcard. أسماء اللعبة والمحتوى الأصلي مملوكة لأصحابها.</p></footer>
-<script src="app.js?v=1.5.9"></script>
+<script src="app.js?v=1.6.0"></script>
 </body></html>
