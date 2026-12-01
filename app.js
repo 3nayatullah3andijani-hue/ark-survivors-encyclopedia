@@ -56,6 +56,7 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  const resourceOverlay=document.getElementById("resourceOverlay");
  const spawnOverlay=document.getElementById("spawnOverlay");
  const allToggle=document.getElementById("allResourceLayers");
+ const caveToggle=document.getElementById("caveResourceToggle");
  const spawnToggle=document.getElementById("spawnZoneToggle");
  const spawnSelect=document.getElementById("spawnGroupSelect");
  const info=document.getElementById("mapPointInfo");
@@ -64,7 +65,7 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  const colors={metal:"#e5c36b",crystal:"#7bd9f2",obsidian:"#be9bff",oil:"#f29b59",pearls:"#74e0c0"};
  const spawnColors={land:"#e9c46a",water:"#63c9dc",caves:"#e58e70",special:"#c59bea"};
  const activeResources=new Set();
- let resourceData=null,spawnData=null,spawnEnabled=false,selectedSpawnGroup="";
+ let resourceData=null,spawnData=null,spawnEnabled=false,selectedSpawnGroup="",caveResourcesEnabled=false;
  const getResource=id=>resourceData?.resources.find(r=>r.id===id);
  const getSpawnGroup=id=>spawnData?.groups.find(g=>g.id===id);
  function updateInfo(message){if(info)info.textContent=message;}
@@ -73,21 +74,24 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
   crystal:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m5 25 5-17 5 8-2 13Z" fill="#5bb9d1" stroke="#173c4b" stroke-width="1.2"/><path d="m12 28 3-23 7 12-3 12Z" fill="#a9eafa" stroke="#315a75" stroke-width="1.2"/><path d="m19 28 3-15 5 7-3 8Z" fill="#6c9dd4" stroke="#273f68" stroke-width="1.2"/><path d="m10 8 5 8-5 9Z" fill="#d8fbff"/><path d="m15 5 7 12-7-1Z" fill="#e5fdff"/></svg>`,
   obsidian:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22 9 8 17 3 28 11 26 24 17 29 7 27Z" fill="#202329" stroke="#08090d" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 8 8-5 1 13-8 7-6-1Z" fill="#4b4a57"/><path d="m17 3 11 8-10 5Z" fill="#777286"/><path d="m18 16 10-5-2 13-9 5Z" fill="#30303c"/><path d="m10 23 8-7-1 13-10-2Z" fill="#11141a"/></svg>`,
   oil:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C13 9 6 16 6 21a10 10 0 0 0 20 0C26 16 19 9 16 3Z" fill="#242b2c" stroke="#080d0e" stroke-width="1.5"/><path d="M16 7c-2 5-6 10-6 14 0 3 2 5 5 6-5-1-7-4-7-7 0-4 5-10 8-13Z" fill="#737c78"/><path d="M18 12c2 3 4 6 4 9 0 2-1 3-2 4 4-1 5-4 4-7-1-2-3-5-6-6Z" fill="#111718"/></svg>`,
+  richmetal:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20 7 10 14 4 24 7 29 16 24 26 13 29 6 25Z" fill="#9a7837" stroke="#493719" stroke-width="1.5" stroke-linejoin="round"/><path d="m7 10 9 5 8-8-10-3Z" fill="#f0d18a"/><path d="m16 15 8-8 5 9-13 1-3 12-7-4Z" fill="#c7a052"/><path d="m16 15 13 1-5 10-11 3Z" fill="#745322"/><path d="m7 10 9 5-3 14-7-4Z" fill="#aa833e"/></svg>`,
   pearls:`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="20" r="7" fill="#e7e5d9" stroke="#9d9e9a" stroke-width="1"/><circle cx="21" cy="20" r="7" fill="#f7f4e9" stroke="#aaa99e" stroke-width="1"/><circle cx="16" cy="10" r="7" fill="#fffdf2" stroke="#b8b5a8" stroke-width="1"/><path d="M11 7a5 5 0 0 1 6-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M17 17a4 4 0 0 1 5 0" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>`
  };
  function drawResources(){
   resourceOverlay.innerHTML="";
   if(!resourceData)return;
   resourceData.resources.filter(r=>activeResources.has(r.id)).forEach(resource=>{
-   resource.points.forEach(point=>{
+   const locations=[...(resource.points||[]).map(point=>({point,cave:false})),...(caveResourcesEnabled?(resource.cavePoints||[]).map(point=>({point,cave:true})):[])];
+   locations.forEach(({point,cave})=>{
     const marker=document.createElement("button");
     marker.type="button";
-    marker.className="resource-marker resource-"+resource.id;
+    marker.className="resource-marker resource-"+resource.id+(cave?" resource-cave-marker":"");
     marker.style.left=point.lon+"%";
     marker.style.top=point.lat+"%";
-    marker.dataset.resource=resource.id;marker.dataset.lat=point.lat;marker.dataset.lon=point.lon;
-    marker.setAttribute("aria-label",resource.ar+" — خط العرض "+point.lat+"، خط الطول "+point.lon);
-    marker.title=resource.ar+" — "+point.lat+", "+point.lon;
+    marker.dataset.resource=resource.id;marker.dataset.lat=point.lat;marker.dataset.lon=point.lon;marker.dataset.locationType=cave?"cave":"surface";
+    const locationLabel=cave?"داخل كهف":"على السطح";
+    marker.setAttribute("aria-label",resource.ar+" — "+locationLabel+" — Lat "+point.lat+"، Lon "+point.lon);
+    marker.title=resource.ar+" — "+locationLabel+" — "+point.lat+", "+point.lon;
     marker.innerHTML=resourceIcons[resource.id]||"";
     resourceOverlay.appendChild(marker);
    });
@@ -138,7 +142,7 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
     drawResources();
    });
    const icon=document.createElement("span");icon.className="resource-layer-icon";icon.innerHTML=resourceIcons[resource.id]||"";
-   const text=document.createElement("span");text.textContent=resource.ar+" ("+resource.points.length+")";
+   const text=document.createElement("span");text.textContent=resource.ar+" ("+resource.points.length+")"+(resource.cavePoints?.length?" + "+resource.cavePoints.length+" بالكهوف":"");
    label.append(input,icon,text);resourceHost.appendChild(label);
   });
   allToggle.addEventListener("change",()=>{
@@ -146,6 +150,10 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
    if(allToggle.checked)resourceData.resources.forEach(r=>activeResources.add(r.id));
    resourceHost.querySelectorAll('input[type="checkbox"]').forEach(input=>{input.checked=activeResources.has(input.value);});
    allToggle.indeterminate=false;drawResources();
+  });
+  caveToggle?.addEventListener("change",()=>{
+   caveResourcesEnabled=caveToggle.checked;drawResources();
+   updateInfo(caveResourcesEnabled?"تم إظهار مواقع الموارد داخل الكهوف ضمن الموارد المحددة.":"تم إخفاء موارد الكهوف؛ تظهر مواقع السطح فقط.");
   });
   if(spawnSelect){
    spawnData.categories.forEach(category=>{
@@ -181,7 +189,8 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
    const marker=event.target.closest?.(".resource-marker");
    if(marker){
     const resource=getResource(marker.dataset.resource);
-    updateInfo((resource?.ar||"مورد")+" — خط العرض: "+marker.dataset.lat+" · خط الطول: "+marker.dataset.lon);
+    const locationType=marker.dataset.locationType==="cave"?"داخل كهف":"على السطح";
+   updateInfo((resource?.ar||"مورد")+" — "+locationType+" · Lat: "+marker.dataset.lat+" · Lon: "+marker.dataset.lon+" (إحداثيات خريطة الويكي)");
     return;
    }
    const zone=event.target.closest?.(".spawn-zone,.spawn-point");
@@ -190,7 +199,7 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
     updateInfo((group?.label||"منطقة ظهور")+" — "+zone.dataset.zone+" · مركز المنطقة: خط العرض "+zone.dataset.lat+" · خط الطول "+zone.dataset.lon+". هذا نطاق Spawn وليس ضمانًا لوجود مخلوق حاليًا.");
    }
   });
-  updateInfo("جاهز: "+resourceData.totalPoints+" موقع موارد و"+spawnData.totals.spawnVolumes+" نطاق ظهور ضمن "+spawnData.totals.activeGroups+" مجموعة Spawn من بيانات ASE.");
+  updateInfo("بيانات ASE من خريطة الويكي: "+resourceData.totals.surface+" موقعًا سطحيًا + "+resourceData.totals.caves+" موقعًا داخل الكهوف. عند تفعيلها، طابق الإحداثيات مع الخريطة المصغّرة (M مرة واحدة).");
  }catch(error){
   updateInfo("تعذر تحميل بيانات طبقات الخريطة. حدّث الصفحة وحاول مرة أخرى.");
   console.error(error);
