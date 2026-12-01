@@ -130,3 +130,10 @@
 .map-viewport{position:relative;display:block;isolation:isolate}
 .map-coordinates,.coordinate-grid,.coordinate-axis,.coordinate-marker,.grid-label,.grid-line{display:none!important}
 @media(max-width:760px){.map-viewport{min-height:320px;height:58vh}.map-stage{width:320px;height:227px}}
+
+/* v1.5.8 — restore direct original topographic map image display */
+.map-viewport{height:min(68vh,720px);min-height:380px;overflow:hidden;position:relative;cursor:grab;touch-action:none;background:radial-gradient(ellipse,#23483c,#10231c)}
+.map-viewport.dragging{cursor:grabbing}
+.map-viewport>img{position:absolute;width:min(100%,900px);height:auto;max-width:none;left:50%;top:50%;transform-origin:center center;user-select:none;-webkit-user-drag:none;translate:-50% -50%;will-change:transform;display:block;object-fit:contain}
+.map-stage,.coordinate-grid,.coordinate-axis,.coordinate-marker,.grid-label,.grid-line{display:none!important}
+@media(max-width:760px){.map-viewport{min-height:320px;height:58vh}}
