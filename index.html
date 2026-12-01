@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101a16"><title>موسوعة الناجين | ARK: Survival Evolved</title>
-<link rel="stylesheet" href="styles.css?v=1.6.2">
+<link rel="stylesheet" href="styles.css?v=1.7.0">
 </head>
 <body>
 <header class="top">
@@ -42,6 +42,8 @@
     <b>الموارد</b>
     <label><input type="checkbox" id="allResourceLayers"> إظهار كل الموارد</label>
     <div id="resourceLayerToggles"></div>
+    <label><input type="checkbox" id="caveResourceToggle"> إظهار موارد الكهوف</label>
+    <small>فئات منفصلة للمعدن العادي والغني، مع فصل عقد الكهوف عن السطح.</small>
    </div>
    <div class="layer-group">
     <b>ظهور المخلوقات (ASE)</b>
@@ -51,8 +53,8 @@
     <small>هذه نطاقات Spawn مسجلة في بيانات اللعبة؛ ولا تعني أن كل نوع يظهر في كل نقطة.</small>
    </div>
    <label class="layer-disabled"><input type="checkbox" disabled> الكهوف والآثار <small>تُضاف بعد توثيق طبقاتها</small></label>
-   <p id="mapPointInfo" class="map-point-info">فعّل موردًا ثم اضغط على إحدى علاماته لعرض إحداثيات GPS.</p>
-   <p class="layer-note">النقاط تمثل مواقع عقد الموارد المسجلة في المصدر، وقد تختلف كثافة العقد الفعلية قليلًا داخل العالم.</p>
+   <p id="mapPointInfo" class="map-point-info">فعّل موردًا ثم اضغط على علامته لعرض خط العرض والطول.</p>
+   <p class="layer-note">المصدر: خريطة الموارد في ARK Official Community Wiki (بيانات ASE). الإحداثيات مطابقة للخريطة المصغّرة داخل اللعبة عند الضغط على M مرة واحدة؛ قد تختلف عن Waypoints أو الخريطة عند الضغط على M مرتين.</p>
   </aside>
   <div class="map-panel">
    <div class="map-toolbar">
@@ -116,5 +118,5 @@
 </section>
 </main>
 <footer><div class="brand"><span class="mark">A</span><span><b>موسوعة الناجين</b><small>مشروع مجتمعي غير رسمي</small></span></div><p>ARK: Survival Evolved — The Island</p><p class="muted">غير تابع لـ Studio Wildcard. أسماء اللعبة والمحتوى الأصلي مملوكة لأصحابها.</p></footer>
-<script src="app.js?v=1.6.2"></script>
+<script src="app.js?v=1.7.0"></script>
 </body></html>
