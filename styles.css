@@ -137,3 +137,23 @@
 .map-viewport>img{position:absolute;width:min(100%,900px);height:auto;max-width:none;left:50%;top:50%;transform-origin:center center;user-select:none;-webkit-user-drag:none;translate:-50% -50%;will-change:transform;display:block;object-fit:contain}
 .map-stage,.coordinate-grid,.coordinate-axis,.coordinate-marker,.grid-label,.grid-line{display:none!important}
 @media(max-width:760px){.map-viewport{min-height:320px;height:58vh}}
+
+/* v1.6.0 — GPS resource markers aligned with the original topographic map */
+.map-content{
+ position:absolute;left:50%;top:50%;width:min(100%,900px);
+ transform:translate(-50%,-50%);transform-origin:center center;
+ will-change:transform;user-select:none;
+}
+.map-content>img{display:block;position:relative;left:auto;top:auto;width:100%;height:auto;max-width:none;transform:none;translate:none;object-fit:contain;pointer-events:none}
+.map-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.resource-marker{pointer-events:all;cursor:pointer}
+.resource-halo{fill:currentColor;opacity:.26;stroke:#101a16;stroke-width:.25;vector-effect:non-scaling-stroke}
+.resource-dot{fill:currentColor;stroke:#fff4d7;stroke-width:.25;vector-effect:non-scaling-stroke}
+.resource-metal{color:#e5c36b}.resource-crystal{color:#7bd9f2}.resource-obsidian{color:#be9bff}.resource-oil{color:#f29b59}.resource-pearls{color:#74e0c0}
+.layer-group{display:grid;gap:8px;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:9px;background:#0c1712}
+.layer-group>b{font-size:13px;color:var(--gold)}
+.layer-group label,.resource-layer-label{display:flex;align-items:center;gap:8px;font-size:13px}
+.resource-layer-label{padding-inline-start:20px}
+.layer-swatch{width:10px;height:10px;display:inline-block;border-radius:50%;flex:0 0 10px}
+.map-point-info{margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:#0c1712;color:var(--gold);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.layer-disabled{opacity:.65}
