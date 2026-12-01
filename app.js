@@ -10,19 +10,20 @@ function renderResources(){let icons={metal:"⛏️",crystal:"💎",obsidian:"�
 $("#creatureSearch").addEventListener("input",renderCreatures);$("#clearSearch").addEventListener("click",()=>{$("#creatureSearch").value="";renderCreatures();$("#creatureSearch").focus()});
 load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعدة البيانات. تأكد من تشغيل الموقع عبر خادم محلي.</p>"});
 
-// Original image map viewer: direct HTML source, with only pan and zoom.
+// Original map viewer with cursor-anchored zoom and shared resource overlay.
 (()=>{
- const viewport=document.getElementById("mapViewport"),img=document.getElementById("islandMap");
- if(!viewport||!img)return;
+ const viewport=document.getElementById("mapViewport");
+ const img=document.getElementById("islandMap");
+ const content=document.getElementById("mapContent");
+ if(!viewport||!img||!content)return;
  let scale=1,x=0,y=0,drag=false,sx=0,sy=0,ox=0,oy=0;
  const paint=()=>{
-   img.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
+   content.style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(${scale})`;
    const z=document.getElementById("zoomValue");
    if(z)z.textContent=Math.round(scale*100)+"%";
  };
  const zoom=(factor,cx=viewport.clientWidth/2,cy=viewport.clientHeight/2)=>{
    const next=Math.max(.35,Math.min(5,scale*factor)),ratio=next/scale;
-   // Keep the exact image point beneath the cursor fixed while scaling.
    const centerX=viewport.clientWidth/2,centerY=viewport.clientHeight/2;
    x=(cx-centerX)-((cx-centerX)-x)*ratio;
    y=(cy-centerY)-((cy-centerY)-y)*ratio;
@@ -36,6 +37,7 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
    zoom(event.deltaY<0?1.12:.89,event.clientX-r.left,event.clientY-r.top);
  },{passive:false});
  viewport.addEventListener("pointerdown",event=>{
+   if(event.target.closest?.(".resource-marker"))return;
    drag=true;viewport.setPointerCapture(event.pointerId);
    sx=event.clientX;sy=event.clientY;ox=x;oy=y;viewport.classList.add("dragging");
  });
@@ -46,7 +48,74 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  viewport.addEventListener("pointerup",stop);viewport.addEventListener("pointercancel",stop);
  paint();
 })();
- 
+
+// The Island resource GPS layers.
+(async()=>{
+ const host=document.getElementById("resourceLayerToggles");
+ const overlay=document.getElementById("mapOverlay");
+ const allToggle=document.getElementById("allResourceLayers");
+ const info=document.getElementById("mapPointInfo");
+ const viewport=document.getElementById("mapViewport");
+ if(!host||!overlay||!allToggle||!viewport)return;
+ const colors={metal:"#e5c36b",crystal:"#7bd9f2",obsidian:"#be9bff",oil:"#f29b59",pearls:"#74e0c0"};
+ try{
+   const data=await fetch("data/map_resources.json").then(r=>{if(!r.ok)throw new Error("map data unavailable");return r.json();});
+   const active=new Set();
+   const getResource=id=>data.resources.find(r=>r.id===id);
+   function draw(){
+     overlay.innerHTML="";
+     data.resources.filter(r=>active.has(r.id)).forEach(resource=>{
+       resource.points.forEach((point,index)=>{
+         const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+         g.setAttribute("class",`resource-marker resource-${resource.id}`);
+         g.setAttribute("transform",`translate(${point.lon} ${point.lat})`);
+         g.dataset.resource=resource.id;g.dataset.lat=point.lat;g.dataset.lon=point.lon;
+         const title=document.createElementNS("http://www.w3.org/2000/svg","title");
+         title.textContent=`${resource.ar} — خط العرض ${point.lat} · خط الطول ${point.lon}`;
+         const halo=document.createElementNS("http://www.w3.org/2000/svg","circle");
+         halo.setAttribute("r","1.15");halo.setAttribute("class","resource-halo");
+         const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");
+         dot.setAttribute("r","0.58");dot.setAttribute("class","resource-dot");
+         g.append(title,halo,dot);overlay.appendChild(g);
+       });
+     });
+   }
+   data.resources.forEach(resource=>{
+     const label=document.createElement("label");
+     label.className="resource-layer-label";
+     const input=document.createElement("input");
+     input.type="checkbox";input.id="resourceLayer-"+resource.id;input.value=resource.id;
+     input.addEventListener("change",()=>{
+       input.checked?active.add(resource.id):active.delete(resource.id);
+       allToggle.checked=active.size===data.resources.length;
+       allToggle.indeterminate=active.size>0&&active.size<data.resources.length;
+       draw();
+     });
+     const swatch=document.createElement("span");
+     swatch.className="layer-swatch";swatch.style.backgroundColor=colors[resource.id]||"#fff";
+     const text=document.createElement("span");
+     text.textContent=`${resource.ar} (${resource.points.length})`;
+     label.append(input,swatch,text);host.appendChild(label);
+   });
+   allToggle.addEventListener("change",()=>{
+     active.clear();
+     if(allToggle.checked)data.resources.forEach(r=>active.add(r.id));
+     host.querySelectorAll('input[type="checkbox"]').forEach(input=>{input.checked=active.has(input.value);});
+     allToggle.indeterminate=false;draw();
+   });
+   viewport.addEventListener("click",event=>{
+     const marker=event.target.closest?.(".resource-marker");
+     if(!marker||!info)return;
+     const resource=getResource(marker.dataset.resource);
+     info.textContent=`${resource?.ar||"مورد"} — خط العرض: ${marker.dataset.lat} · خط الطول: ${marker.dataset.lon}`;
+   });
+   if(info)info.textContent=`جاهز: ${data.totalPoints} موقعًا ضمن ${data.resources.length} فئات. فعّل طبقة ثم اختر علامة لقراءة الإحداثيات.`;
+ }catch(error){
+   if(info)info.textContent="تعذر تحميل بيانات مواقع الموارد. حدّث الصفحة وحاول مرة أخرى.";
+   console.error(error);
+ }
+})();
+
 // Verified base torpor per hit at 100% weapon damage (body hit).
 (()=>{
  const $=s=>document.querySelector(s);
