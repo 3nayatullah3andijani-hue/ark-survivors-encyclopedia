@@ -10,91 +10,37 @@ function renderResources(){let icons={metal:"⛏️",crystal:"💎",obsidian:"�
 $("#creatureSearch").addEventListener("input",renderCreatures);$("#clearSearch").addEventListener("click",()=>{$("#creatureSearch").value="";renderCreatures();$("#creatureSearch").focus()});
 load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعدة البيانات. تأكد من تشغيل الموقع عبر خادم محلي.</p>"});
 
-// The Island image with its coordinates baked into the original map artwork.
+// Original image map viewer: direct HTML source, with only pan and zoom.
 (()=>{
- const viewport=document.getElementById("mapViewport");
- const stage=document.getElementById("mapStage");
- const img=document.getElementById("islandMap");
- const readout=document.getElementById("mapCoordinates");
- if(!viewport||!stage||!img)return;
-
- const imageSources=[
-  "https://gamepedia.cursecdn.com/arksurvivalevolved_gamepedia/0/04/The_Island_Topographic_Map.jpg",
-  "https://ark.gamepedia.com/media/ark.gamepedia.com/thumb/0/04/The_Island_Topographic_Map.jpg/600px-The_Island_Topographic_Map.jpg",
-  "https://hydra-media.cursecdn.com/ark.gamepedia.com/thumb/0/04/The_Island_Topographic_Map.jpg/800px-The_Island_Topographic_Map.jpg?version=f17e02494269a96eb9e68283adce709d",
-  "https://static.wikia.nocookie.net/arksurvivalevolved_gamepedia/images/0/04/The_Island_Topographic_Map.jpg/revision/latest/scale-to-width-down/1024?cb=20181020211505",
-  "https://ark.wiki.gg/images/0/04/The_Island_Topographic_Map.jpg"
- ];
- let sourceIndex=-1,scale=1,offsetX=0,offsetY=0,dragging=false,moved=false;
- let downX=0,downY=0,startX=0,startY=0;
-
- const fitStage=()=>{
-   const ratio=(img.naturalWidth&&img.naturalHeight)?img.naturalWidth/img.naturalHeight:(1024/725);
-   let width=Math.min(viewport.clientWidth,900);
-   let height=width/ratio;
-   const maxHeight=Math.max(260,viewport.clientHeight-24);
-   if(height>maxHeight){height=maxHeight;width=height*ratio;}
-   stage.style.width=Math.round(width)+"px";
-   stage.style.height=Math.round(height)+"px";
-   paint();
- };
+ const viewport=document.getElementById("mapViewport"),img=document.getElementById("islandMap");
+ if(!viewport||!img)return;
+ let scale=1,x=0,y=0,drag=false,sx=0,sy=0,ox=0,oy=0;
  const paint=()=>{
-   stage.style.transform=`translate(-50%,-50%) translate(${offsetX}px,${offsetY}px) scale(${scale})`;
+   img.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
    const z=document.getElementById("zoomValue");
    if(z)z.textContent=Math.round(scale*100)+"%";
  };
- const loadNextImage=()=>{
-   sourceIndex++;
-   if(sourceIndex>=imageSources.length){
-     img.removeAttribute("src");
-     img.alt="تعذر تحميل صورة الخريطة من المصادر المتاحة. أعد المحاولة لاحقًا.";
-     if(readout)readout.textContent="تعذر تحميل صورة الخريطة. أرسل لنا لقطة لهذه الرسالة.";
-     return;
-   }
-   img.src=imageSources[sourceIndex];
- };
- img.referrerPolicy="no-referrer";
- img.addEventListener("load",()=>{
-   fitStage();
-   if(readout)readout.textContent="تم تحميل خريطة The Island مع الإحداثيات المطبوعة على الصورة.";
- });
- img.addEventListener("error",loadNextImage);
-
- // Attach load/error handlers before assigning src to avoid missing fast failures.
- loadNextImage();
-
  const zoom=(factor,cx=viewport.clientWidth/2,cy=viewport.clientHeight/2)=>{
-   const next=Math.max(.4,Math.min(5,scale*factor)),ratio=next/scale;
-   const centerX=viewport.clientWidth/2+offsetX,centerY=viewport.clientHeight/2+offsetY;
-   offsetX=cx-(cx-centerX)*ratio-viewport.clientWidth/2;
-   offsetY=cy-(cy-centerY)*ratio-viewport.clientHeight/2;
-   scale=next;paint();
+   const next=Math.max(.35,Math.min(5,scale*factor)),ratio=next/scale;
+   x=cx-(cx-x)*ratio;y=cy-(cy-y)*ratio;scale=next;paint();
  };
  document.getElementById("zoomIn")?.addEventListener("click",()=>zoom(1.25));
  document.getElementById("zoomOut")?.addEventListener("click",()=>zoom(.8));
- document.getElementById("mapReset")?.addEventListener("click",()=>{
-   scale=1;offsetX=0;offsetY=0;fitStage();
- });
+ document.getElementById("mapReset")?.addEventListener("click",()=>{scale=1;x=0;y=0;paint();});
  viewport.addEventListener("wheel",event=>{
-   event.preventDefault();
-   const r=viewport.getBoundingClientRect();
-   zoom(event.deltaY<0?1.15:.87,event.clientX-r.left,event.clientY-r.top);
+   event.preventDefault();const r=viewport.getBoundingClientRect();
+   zoom(event.deltaY<0?1.12:.89,event.clientX-r.left,event.clientY-r.top);
  },{passive:false});
  viewport.addEventListener("pointerdown",event=>{
-   dragging=true;moved=false;viewport.setPointerCapture(event.pointerId);
-   downX=event.clientX;downY=event.clientY;startX=offsetX;startY=offsetY;
-   viewport.classList.add("dragging");
+   drag=true;viewport.setPointerCapture(event.pointerId);
+   sx=event.clientX;sy=event.clientY;ox=x;oy=y;viewport.classList.add("dragging");
  });
  viewport.addEventListener("pointermove",event=>{
-   if(!dragging)return;
-   if(Math.abs(event.clientX-downX)>3||Math.abs(event.clientY-downY)>3)moved=true;
-   if(moved){offsetX=startX+event.clientX-downX;offsetY=startY+event.clientY-downY;paint();}
+   if(!drag)return;x=ox+event.clientX-sx;y=oy+event.clientY-sy;paint();
  });
- const stop=()=>{dragging=false;viewport.classList.remove("dragging");};
- viewport.addEventListener("pointerup",stop);
- viewport.addEventListener("pointercancel",stop);
- window.addEventListener("resize",fitStage);
- fitStage();
+ const stop=()=>{drag=false;viewport.classList.remove("dragging");};
+ viewport.addEventListener("pointerup",stop);viewport.addEventListener("pointercancel",stop);
+ paint();
 })();
  
 // Verified base torpor per hit at 100% weapon damage (body hit).
