@@ -2,7 +2,7 @@
   "name": "موسوعة الناجين",
   "game": "ARK: Survival Evolved",
   "map": "The Island",
-  "version": "1.5.9",
+  "version": "1.6.0",
   "creature_entries": 114,
   "files": [
     "index.html",
@@ -10,6 +10,7 @@
     "app.js",
     "data/creatures.json",
     "data/resources.json",
-    "README.txt"
+    "README.txt",
+    "data/map_resources.json"
   ]
 }
