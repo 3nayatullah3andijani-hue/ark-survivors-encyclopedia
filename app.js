@@ -22,7 +22,11 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  };
  const zoom=(factor,cx=viewport.clientWidth/2,cy=viewport.clientHeight/2)=>{
    const next=Math.max(.35,Math.min(5,scale*factor)),ratio=next/scale;
-   x=cx-(cx-x)*ratio;y=cy-(cy-y)*ratio;scale=next;paint();
+   // Keep the exact image point beneath the cursor fixed while scaling.
+   const centerX=viewport.clientWidth/2,centerY=viewport.clientHeight/2;
+   x=(cx-centerX)-((cx-centerX)-x)*ratio;
+   y=(cy-centerY)-((cy-centerY)-y)*ratio;
+   scale=next;paint();
  };
  document.getElementById("zoomIn")?.addEventListener("click",()=>zoom(1.25));
  document.getElementById("zoomOut")?.addEventListener("click",()=>zoom(.8));
