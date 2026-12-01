@@ -19,9 +19,11 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  if(!viewport||!stage||!img)return;
 
  const imageSources=[
-  "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/1de0e073-7fb2-4d3f-83cb-2e4a39c10c7a/dbj6jhk-a2b9fc83-e726-4dfa-a38c-9bf22a1a7532.jpg/v1/fill/w_1024%2Ch_725%2Cq_75%2Cstrp/ark_the_island_map_by_exhumed_by_3xhumed_dbj6jhk-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoiLy91cm4vYXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwib2FpIjpbeyJoZWlnaHQiOiI8PTcyNSIsInBhdGgiOiIvZi8xZGUwZTA3My03ZmIyLTRkM2YtODNjYi0yZTRhMzljMTBjN2EvZGJqNmphaGstYTJiOWZjODMtZTcyNi00ZGZhLWEzOGMtOWJmMjJhMWE3NTMyLmpwZyIsIndpZHRoIjoiPD0xMDI0In1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.JXWUDEHGS_rySJXrW7k60hMMIbaKFX7aNhBTc8_yCpg",
-  "https://i.imgur.com/hORwRLs.jpeg",
-  "https://i.pinimg.com/736x/5a/6d/df/5a6ddf5381f6fbdf078f6ca5c205d198.jpg"
+  "https://gamepedia.cursecdn.com/arksurvivalevolved_gamepedia/0/04/The_Island_Topographic_Map.jpg",
+  "https://ark.gamepedia.com/media/ark.gamepedia.com/thumb/0/04/The_Island_Topographic_Map.jpg/600px-The_Island_Topographic_Map.jpg",
+  "https://hydra-media.cursecdn.com/ark.gamepedia.com/thumb/0/04/The_Island_Topographic_Map.jpg/800px-The_Island_Topographic_Map.jpg?version=f17e02494269a96eb9e68283adce709d",
+  "https://static.wikia.nocookie.net/arksurvivalevolved_gamepedia/images/0/04/The_Island_Topographic_Map.jpg/revision/latest/scale-to-width-down/1024?cb=20181020211505",
+  "https://ark.wiki.gg/images/0/04/The_Island_Topographic_Map.jpg"
  ];
  let sourceIndex=-1,scale=1,offsetX=0,offsetY=0,dragging=false,moved=false;
  let downX=0,downY=0,startX=0,startY=0;
