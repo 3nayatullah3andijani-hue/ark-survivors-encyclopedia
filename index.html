@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101a16"><title>موسوعة الناجين | ARK: Survival Evolved</title>
-<link rel="stylesheet" href="styles.css?v=1.5.1">
+<link rel="stylesheet" href="styles.css?v=1.5.2">
 </head>
 <body>
 <header class="top">
@@ -52,14 +52,11 @@
    <div id="mapViewport" class="map-viewport" tabindex="0" aria-label="خريطة تفاعلية قابلة للتكبير والتحريك">
     <div id="mapStage" class="map-stage">
      <img id="islandMap" draggable="false" alt="الخريطة الطبوغرافية لمنطقة The Island في ARK Survival Evolved"
-      src="https://gamepedia.cursecdn.com/arksurvivalevolved_gamepedia/0/04/The_Island_Topographic_Map.jpg"
-      onerror="this.onerror=null;this.alt='تعذر تحميل خريطة The Island. تحقق من اتصال الإنترنت أو حجب مصدر الصورة.';">
-     <div id="coordinateGrid" class="coordinate-grid" aria-hidden="true"></div>
-    <span class="coordinate-axis axis-lat" aria-hidden="true">LAT ↓</span>
-    <span class="coordinate-axis axis-lon" aria-hidden="true">LON →</span>
+      src="https://ark.wiki.gg/images/7/73/The_Island_Topographic_Map.jpg">
+     <canvas id="coordinateGrid" class="coordinate-grid" aria-hidden="true"></canvas>
     </div>
    </div>
-   <p class="map-caption">مصدر الصورة: خريطة The Island الطبوغرافية الخاصة بـ ARK: Survival Evolved عبر أرشيف Gamepedia. شبكة الإحداثيات كل 10 درجات، وحدود المعايرة 7.2–92.8 وفق بيانات خريطة The Island في ARK Official Community Wiki.</p>
+   <p class="map-caption">مصدر الصورة: خريطة The Island الطبوغرافية الخاصة بـ ARK: Survival Evolved عبر أرشيف Gamepedia. شبكة الإحداثيات كل 10 درجات. نظام الخريطة من 0 إلى 100؛ Latitude على المحور الرأسي وLongitude على المحور الأفقي.</p>
    <div class="map-coordinates" id="mapCoordinates" aria-live="polite">حرّك المؤشر لعرض الإحداثيات، أو انقر على الخريطة لتثبيت نقطة · Latitude على المحور الرأسي، Longitude على المحور الأفقي.</div>
   </div>
  </div>
@@ -106,5 +103,5 @@
 </section>
 </main>
 <footer><div class="brand"><span class="mark">A</span><span><b>موسوعة الناجين</b><small>مشروع مجتمعي غير رسمي</small></span></div><p>ARK: Survival Evolved — The Island</p><p class="muted">غير تابع لـ Studio Wildcard. أسماء اللعبة والمحتوى الأصلي مملوكة لأصحابها.</p></footer>
-<script src="app.js?v=1.5.1"></script>
+<script src="app.js?v=1.5.2"></script>
 </body></html>
