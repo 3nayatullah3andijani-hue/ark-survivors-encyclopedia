@@ -26,16 +26,22 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  let downX=0,downY=0,startX=0,startY=0,selectedPoint=null;
  let sourceIndex=0;
  const mapSources=[
-  "https://ark.wiki.gg/images/0/04/The_Island_Topographic_Map.jpg",
-  "https://static.wikia.nocookie.net/arksurvivalevolved_gamepedia/images/0/04/The_Island_Topographic_Map.jpg/revision/latest",
   "https://arkforum.de/core/attachment/7318-map-the-island-regions-jpg/",
-  "https://gamepedia.cursecdn.com/arksurvivalevolved_gamepedia/0/04/The_Island_Topographic_Map.jpg"
+  "https://gamepedia.cursecdn.com/arksurvivalevolved_gamepedia/0/04/The_Island_Topographic_Map.jpg",
+  "https://ark.wiki.gg/images/0/04/The_Island_Topographic_Map.jpg",
+  "https://www.bukanier.org/sites/default/files/karte/2025-02/The_Island_Map.jpg"
  ];
+ img.referrerPolicy="no-referrer";
+ img.addEventListener("load",()=>{
+   sourceIndex=mapSources.indexOf(img.currentSrc||img.src);
+   if(readout)readout.textContent="تم تحميل صورة الخريطة. حرّك المؤشر لقراءة LAT / LON، أو انقر لتثبيت نقطة.";
+   fitStage();
+ });
  img.addEventListener("error",()=>{
    sourceIndex++;
    if(sourceIndex<mapSources.length){img.src=mapSources[sourceIndex];return;}
-   img.alt="تعذر تحميل صورة الخريطة من المصادر المتاحة. شبكة الإحداثيات ما زالت متاحة.";
-   if(readout)readout.textContent="تعذر تحميل صورة الخريطة. حاول تحديث الصفحة لاحقًا.";
+   img.alt="تعذر تحميل صورة الخريطة من المصادر البديلة.";
+   if(readout)readout.textContent="تعذر تحميل صورة الخريطة من جميع المصادر. أرسل هذه الرسالة للدعم.";
  });
  if(img.complete && img.naturalWidth===0){sourceIndex=1;img.src=mapSources[sourceIndex];}
  const drawGrid=()=>{
