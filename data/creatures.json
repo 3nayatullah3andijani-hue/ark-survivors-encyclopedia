@@ -1282,7 +1282,10 @@
     "tame": "خاص",
     "food": "جثث",
     "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض.",
-    "specialTamingMethod": "ترويض خاص عبر إطعام الجثة وبناء الثقة؛ لا يستخدم حاسبة الترويض التقليدية"
+    "specialTamingMethod": "ترويض خاص عبر إطعام الجثة وبناء الثقة؛ لا يستخدم حاسبة الترويض التقليدية",
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Carcharodontosaurus.png",
+    "imageCredit": "ARK Official Community Wiki",
+    "imageType": "صورة موثقة للمخلوق"
   },
   {
     "id": 23,
@@ -1743,7 +1746,10 @@
       "torpor": 7952,
       "torporDrainPerSecond": 6.211,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://survivetheark.com/index.php?%2Fgallery%2Fimage%2F12927-dossier-daeodon%2F=&do=download",
+    "imageCredit": "ARK Official Community Forums — Daeodon dossier",
+    "imageType": "صورة موثقة للمخلوق"
   },
   {
     "id": 30,
@@ -2139,7 +2145,10 @@
       "torpor": 2186.8,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://arksurvival.zone/attachment/7684-20161022132745-1-jpg/",
+    "imageCredit": "ARK Survival Forum — Diplocaulus in-game screenshot",
+    "imageType": "صورة موثقة للمخلوق"
   },
   {
     "id": 34,
@@ -2339,7 +2348,10 @@
       "torpor": 9940,
       "torporDrainPerSecond": 3.105,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://arkforum.de/core/attachment/5990-20160418225930-1-jpg/",
+    "imageCredit": "ARK Forum — Dire Bear in-game screenshot",
+    "imageType": "صورة موثقة للمخلوق"
   },
   {
     "id": 36,
@@ -3464,7 +3476,10 @@
     "tame": "سلبي",
     "food": "لحم ممتاز",
     "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض.",
-    "specialTamingMethod": "ترويض سلبي خاص: التسلل والاقتراب ثم مداعبة الحيوان وتكرار العملية"
+    "specialTamingMethod": "ترويض سلبي خاص: التسلل والاقتراب ثم مداعبة الحيوان وتكرار العملية",
+    "imageUrl": "https://arkforum.de/core/attachment/12014-hyaena2-jpg/",
+    "imageCredit": "ARK Forum — Hyaenodon in-game screenshot",
+    "imageType": "صورة موثقة للمخلوق"
   },
   {
     "id": 50,
@@ -4402,7 +4417,10 @@
       "torpor": 6958,
       "torporDrainPerSecond": 62.108,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://arksurvival.zone/attachment/11275-20170826142151-1-jpg/",
+    "imageCredit": "ARK Survival Forum — Megalania in-game screenshot",
+    "imageType": "صورة موثقة للمخلوق"
   },
   {
     "id": 62,
