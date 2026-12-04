@@ -186,3 +186,12 @@
 /* Resource guide actions — open a selected map layer */
 .resource-map-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 12px;border:1px solid #526e51;border-radius:8px;background:#203629;color:#e3efd6;font:inherit;font-size:13px;cursor:pointer}
 .resource-map-link:hover{background:#2b4935;border-color:#91b47f}
+
+/* Map POI markers: artifact caves, artifacts, underwater resource caves and landmarks */
+.poi-overlay{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
+.poi-marker{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;padding:0;border:1.5px solid #fff7df;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;line-height:1;color:#fff;background:#394d60;box-shadow:0 1px 4px #000b;pointer-events:all;cursor:pointer}
+.poi-cave{background:#9a5936;border-color:#ffe0b5}
+.poi-artifact{background:#8055ad;border-color:#f1d7ff}
+.poi-resource-cave{background:#237b8a;border-color:#c4f6ff}
+.poi-landmark{background:#ad8530;border-color:#fff0b1}
+.poi-marker:hover,.poi-marker:focus-visible{z-index:5;transform:translate(-50%,-50%) scale(1.45);outline:2px solid white;outline-offset:2px}
