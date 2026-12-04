@@ -3969,7 +3969,10 @@
       "torpor": 1988,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://arksurvival.zone/attachment/7735-20161023084800-1-jpg/",
+    "imageCredit": "ARK Survival Zone community screenshot",
+    "imageType": "لقطة لعب من لاعب"
   },
   {
     "id": 55,
@@ -4829,7 +4832,10 @@
       "torpor": 9940,
       "torporDrainPerSecond": 3.105,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://blog-imgs-158.fc2.com/p/e/n/penpentsurezure/IMG_20230210_131533.jpg",
+    "imageCredit": "Player screenshot — ARK gameplay blog",
+    "imageType": "لقطة لعب من لاعب"
   },
   {
     "id": 67,
@@ -6218,7 +6224,10 @@
       "torpor": 3479,
       "torporDrainPerSecond": 2.3,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://blog.kakaocdn.net/dna/c8A3rU/btqDliKqaLk/AAAAAAAAAAAAAAAAAAAAAF-sUEKf1w9z4WJJXnLFD95aHIsXZWug23Red-TleQqC/img.png?allow_ip=&allow_referer=&credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1774969199&signature=E3PmxXltxecWEGBkvXuoKP9zr38%3D",
+    "imageCredit": "Player screenshot — Procoptodon gameplay",
+    "imageType": "لقطة لعب من لاعب"
   },
   {
     "id": 85,
@@ -7812,7 +7821,10 @@
     "torpor1": 25000,
     "torporIncrease": 1500,
     "specialTamingMethod": "ترويض مؤقت باستخدام أسلحة ثقيلة؛ لا توجد حاسبة طعام تقليدية",
-    "torporSource": "ARK Official Community Wiki — TamingTable (ASE Dev Kit data)"
+    "torporSource": "ARK Official Community Wiki — TamingTable (ASE Dev Kit data)",
+    "imageUrl": "https://blog-imgs-138.fc2.com/p/e/n/penpentsurezure/2020120215210135c.jpg",
+    "imageCredit": "Player screenshot — Titanosaur gameplay",
+    "imageType": "لقطة لعب من لاعب"
   },
   {
     "id": 103,
@@ -7931,7 +7943,10 @@
     "torpor1": 1800,
     "torporIncrease": 108,
     "torporSource": "ARK Official Community Wiki — TamingTable (ASE Dev Kit data)",
-    "specialTamingMethod": "ترويض سلبي خاص: تقديم دفعات من Black Pearls؛ آلية التغذية والفواصل الزمنية خاصة بهذا المخلوق"
+    "specialTamingMethod": "ترويض سلبي خاص: تقديم دفعات من Black Pearls؛ آلية التغذية والفواصل الزمنية خاصة بهذا المخلوق",
+    "imageUrl": "https://cdn-ak.f.st-hatena.com/images/fotolife/t/toshi833/20170912/20170912160759.jpg",
+    "imageCredit": "Player screenshot — Tusoteuthis gameplay",
+    "imageType": "لقطة لعب من لاعب"
   },
   {
     "id": 107,
