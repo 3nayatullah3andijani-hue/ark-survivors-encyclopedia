@@ -21,7 +21,7 @@
 <section id="creatures" class="page">
  <div class="section-head"><div><span class="eyebrow">قاعدة المخلوقات</span><h2>مخلوقات الجزيرة</h2><p>البحث يشمل القائمة كاملة حتى لو لم تفتح أي تصنيف.</p></div><span class="count" id="resultCount"></span></div>
  <div class="searchbar"><span>⌕</span><input id="creatureSearch" placeholder="ابحث عن Rex أو ريكس أو طائر..." autocomplete="off"><button id="clearSearch">مسح</button></div>
- <div class="filters" id="groups"></div><div id="creatureGrid" class="creature-grid"></div>
+ <div class="filters" id="groups" aria-label="التصفية حسب الفئة"></div><div class="tame-filter-row"><label for="tameMethodFilter">تصفية حسب طريقة الترويض</label><select id="tameMethodFilter" aria-label="طريقة الترويض"><option value="الكل">كل الطرق</option></select></div><div id="creatureGrid" class="creature-grid"></div>
  <div id="empty" class="empty hidden">ما لقينا نتيجة مطابقة. جرّب اسمًا آخر.</div>
 </section>
 <section id="detail" class="page">
