@@ -3469,7 +3469,10 @@
     "tame": "سلبي",
     "food": "سمك",
     "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض.",
-    "specialTamingMethod": "ترويض سلبي خاص: إطعام السمك الميت بعد صيده؛ لا توجد كمية/مدة ثابتة عامة"
+    "specialTamingMethod": "ترويض سلبي خاص: إطعام السمك الميت بعد صيده؛ لا توجد كمية/مدة ثابتة عامة",
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Hesperornis.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 49,
@@ -3573,7 +3576,10 @@
       "torpor": 1192.8,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Ichthyornis.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 51,
@@ -4070,7 +4076,10 @@
       "torpor": 4970,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Kentrosaurus.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 56,
@@ -4095,7 +4104,10 @@
     "torpor1": 800,
     "torporIncrease": 48,
     "torporSource": "ARK Official Community Wiki — TamingTable (ASE Dev Kit data)",
-    "specialTamingMethod": "ترويض سلبي مؤقت باستخدام Giant Bee Honey؛ التأثير مؤقت وليس ترويضًا دائمًا"
+    "specialTamingMethod": "ترويض سلبي مؤقت باستخدام Giant Bee Honey؛ التأثير مؤقت وليس ترويضًا دائمًا",
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Liopleurodon.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 58,
@@ -4718,7 +4730,10 @@
       "torpor": 7703.5,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Megalosaurus.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 65,
@@ -4727,7 +4742,10 @@
     "group": "حشرة",
     "tame": "غير قابل للترويض",
     "food": "—",
-    "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض."
+    "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض.",
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Meganeura.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 66,
@@ -4920,7 +4938,10 @@
       "torpor": 596.4,
       "torporDrainPerSecond": null,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Mesopithecus.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 68,
@@ -5140,7 +5161,10 @@
       "torpor": 29820,
       "torporDrainPerSecond": 44.165,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Mosasaurus.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 70,
@@ -5251,7 +5275,10 @@
       "torpor": 1988,
       "torporDrainPerSecond": null,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Onyc.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 72,
@@ -5421,7 +5448,10 @@
       "torpor": 1242.5,
       "torporDrainPerSecond": 0.718,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Oviraptor.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 74,
@@ -5476,7 +5506,10 @@
       "torpor": 844.9,
       "torporDrainPerSecond": null,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Ovis.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 75,
@@ -5562,7 +5595,10 @@
       "torpor": 1590.4,
       "torporDrainPerSecond": 0.92,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Pachy.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 76,
@@ -5842,7 +5878,10 @@
       "torpor": 1491,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Parasaur.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 79,
@@ -5855,7 +5894,10 @@
     "torpor1": 30,
     "torporIncrease": 1.8,
     "torporSource": "ARK Official Community Wiki — TamingTable (ASE Dev Kit data)",
-    "specialTamingMethod": "ترويض سلبي خاص: وضع الطعام/العنصر المطلوب في آخر خانة من الحقيبة ليقوم بسرقته"
+    "specialTamingMethod": "ترويض سلبي خاص: وضع الطعام/العنصر المطلوب في آخر خانة من الحقيبة ليقوم بسرقته",
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Pegomastax.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 80,
@@ -6035,7 +6077,10 @@
       "torpor": 2385.6,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Phiomia.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 82,
@@ -6044,7 +6089,10 @@
     "group": "بحري",
     "tame": "غير قابل للترويض",
     "food": "—",
-    "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض."
+    "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض.",
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Piranha.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 83,
@@ -6325,7 +6373,10 @@
       "torpor": 1192.8,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Pteranodon.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 86,
@@ -6406,7 +6457,10 @@
       "torpor": 1491,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Pulmonoscorpius.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 87,
@@ -6508,7 +6562,10 @@
       "torpor": 4970,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Purlovia.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 88,
@@ -6605,7 +6662,10 @@
       "torpor": 18389,
       "torporDrainPerSecond": 11.731,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Quetzal.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 89,
@@ -6702,7 +6762,10 @@
       "torpor": 1789.2,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Raptor.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 90,
@@ -6800,7 +6863,10 @@
       "torpor": 15407,
       "torporDrainPerSecond": 2.502,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Rex.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 91,
@@ -6810,7 +6876,10 @@
     "tame": "خاص",
     "food": "يرقة/متطلبات خاصة",
     "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض.",
-    "specialTamingMethod": "ترويض خاص عبر عملية تلقيح/حمل في مضيف؛ لا توجد كمية طعام تقليدية"
+    "specialTamingMethod": "ترويض خاص عبر عملية تلقيح/حمل في مضيف؛ لا توجد كمية طعام تقليدية",
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Rhyniognatha.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 92,
@@ -7044,7 +7113,10 @@
       "torpor": 3976,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Sarco.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 94,
@@ -7369,7 +7441,10 @@
       "torpor": 4473,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Tapejara.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 97,
@@ -7467,7 +7542,10 @@
       "torpor": 2982,
       "torporDrainPerSecond": 7.763,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Terror_Bird.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 98,
@@ -7808,7 +7886,10 @@
     "group": "حشرة",
     "tame": "غير قابل للترويض",
     "food": "—",
-    "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض."
+    "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض.",
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Titanomyrma.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 102,
@@ -7911,7 +7992,10 @@
       "torpor": 2485,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Triceratops.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 104,
@@ -7920,7 +8004,10 @@
     "group": "بحري",
     "tame": "غير قابل للترويض",
     "food": "—",
-    "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض."
+    "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض.",
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Trilobite.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 105,
@@ -7930,7 +8017,10 @@
     "tame": "خاص",
     "food": "تضحيات مخلوقات مروضة",
     "status": "معلومات أولية؛ راجع صفحة التفاصيل قبل الاعتماد على أرقام الترويض.",
-    "specialTamingMethod": "ترويض خاص بالتضحية بمخلوقات مروّضة لرفع شريط الترويض"
+    "specialTamingMethod": "ترويض خاص بالتضحية بمخلوقات مروّضة لرفع شريط الترويض",
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Troodon.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 106,
@@ -8054,7 +8144,10 @@
       "torpor": 4174.8,
       "torporDrainPerSecond": null,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://ark.wiki.gg/wiki/Special:FilePath/Unicorn.png",
+    "imageCredit": "ARK Official Community Wiki — creature image",
+    "imageType": "صورة الكائن من الويكي الرسمي"
   },
   {
     "id": 108,
