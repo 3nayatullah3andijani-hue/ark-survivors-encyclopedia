@@ -56,17 +56,19 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  const overlay=document.getElementById("mapOverlay");
  const resourceOverlay=document.getElementById("resourceOverlay");
  const spawnOverlay=document.getElementById("spawnOverlay");
+ const poiOverlay=document.getElementById("poiOverlay");
  const allToggle=document.getElementById("allResourceLayers");
  const caveToggle=document.getElementById("caveResourceToggle");
+ const poiToggles={"artifactCaves":document.getElementById("artifactCaveToggle"),"artifacts":document.getElementById("artifactLocationToggle"),"resourceCaves":document.getElementById("resourceCavePOIToggle"),"obelisks":document.getElementById("landmarkToggle")};
  const spawnToggle=document.getElementById("spawnZoneToggle");
  const spawnSelect=document.getElementById("spawnGroupSelect");
  const info=document.getElementById("mapPointInfo");
  const viewport=document.getElementById("mapViewport");
- if(!resourceHost||!overlay||!resourceOverlay||!spawnOverlay||!allToggle||!viewport)return;
+ if(!resourceHost||!overlay||!resourceOverlay||!spawnOverlay||!poiOverlay||!allToggle||!viewport)return;
  const colors={metal:"#e5c36b",crystal:"#7bd9f2",obsidian:"#be9bff",oil:"#f29b59",pearls:"#74e0c0"};
  const spawnColors={land:"#e9c46a",water:"#63c9dc",caves:"#e58e70",special:"#c59bea"};
  const activeResources=new Set();
- let resourceData=null,spawnData=null,spawnEnabled=false,selectedSpawnGroup="",caveResourcesEnabled=false;
+ let resourceData=null,spawnData=null,poiData=null,spawnEnabled=false,selectedSpawnGroup="",caveResourcesEnabled=false;const activePOICategories=new Set();
  const getResource=id=>resourceData?.resources.find(r=>r.id===id);
  const getSpawnGroup=id=>spawnData?.groups.find(g=>g.id===id);
  function updateInfo(message){if(info)info.textContent=message;}
@@ -101,6 +103,22 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
    });
   });
  }
+ function drawPOIs(){
+  poiOverlay.innerHTML="";
+  if(!poiData)return;
+  const symbols={artifactCaves:"⌂",artifacts:"✦",resourceCaves:"≈",obelisks:"◆"};
+  const classes={artifactCaves:"poi-cave",artifacts:"poi-artifact",resourceCaves:"poi-resource-cave",obelisks:"poi-landmark"};
+  poiData.points.filter(point=>activePOICategories.has(point.category)).forEach(point=>{
+   const marker=document.createElement("button");marker.type="button";
+   marker.className="poi-marker "+(classes[point.category]||"");
+   marker.style.left=mapCoordToImagePercent(point.lon)+"%";marker.style.top=mapCoordToImagePercent(point.lat)+"%";
+   marker.dataset.poi=point.id;marker.dataset.category=point.category;marker.dataset.lat=point.lat;marker.dataset.lon=point.lon;
+   marker.setAttribute("aria-label",point.name+" — "+point.lat+", "+point.lon);
+   marker.title=point.name+" — "+point.lat+", "+point.lon;
+   marker.textContent=symbols[point.category]||"•";
+   poiOverlay.appendChild(marker);
+  });
+ }
  function drawSpawnZones(){
   spawnOverlay.innerHTML="";
   if(!spawnData||!spawnEnabled||!selectedSpawnGroup)return;
@@ -133,9 +151,10 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  try{
   const loaded=await Promise.all([
    fetch("data/map_resources.json").then(r=>{if(!r.ok)throw new Error("resource map data unavailable");return r.json();}),
-   fetch("data/map_spawn_zones.json").then(r=>{if(!r.ok)throw new Error("spawn map data unavailable");return r.json();})
+   fetch("data/map_spawn_zones.json").then(r=>{if(!r.ok)throw new Error("spawn map data unavailable");return r.json();}),
+   fetch("data/map_pois.json").then(r=>{if(!r.ok)throw new Error("POI data unavailable");return r.json();})
   ]);
-  resourceData=loaded[0];spawnData=loaded[1];
+  resourceData=loaded[0];spawnData=loaded[1];poiData=loaded[2];
   resourceData.resources.forEach(resource=>{
    const label=document.createElement("label");label.className="resource-layer-label";
    const input=document.createElement("input");input.type="checkbox";input.id="resourceLayer-"+resource.id;input.value=resource.id;
@@ -148,6 +167,14 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
    const icon=document.createElement("span");icon.className="resource-layer-icon";icon.innerHTML=resourceIcons[resource.id]||"";
    const text=document.createElement("span");text.textContent=resource.ar+" ("+resource.points.length+")"+(resource.cavePoints?.length?" + "+resource.cavePoints.length+" بالكهوف":"");
    label.append(input,icon,text);resourceHost.appendChild(label);
+  });
+  Object.entries(poiToggles).forEach(([category,input])=>{
+   input?.addEventListener("change",()=>{
+    if(input.checked)activePOICategories.add(category);else activePOICategories.delete(category);
+    drawPOIs();
+    const count=poiData.points.filter(p=>activePOICategories.has(p.category)).length;
+    updateInfo(count?"تم عرض "+count+" نقطة اهتمام. اضغط على العلامة لمعرفة الاسم والإحداثيات.":"تم إخفاء طبقات الكهوف والآثار والمعالم.");
+   });
   });
   if(pendingResourceFocus)selectResourceOnMap(pendingResourceFocus);
   allToggle.addEventListener("change",()=>{
@@ -196,6 +223,12 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
     const resource=getResource(marker.dataset.resource);
     const locationType=marker.dataset.locationType==="cave"?"داخل كهف":"على السطح";
    updateInfo((resource?.ar||"مورد")+" — "+locationType+" · Lat: "+marker.dataset.lat+" · Lon: "+marker.dataset.lon+" (إحداثيات خريطة الويكي)");
+    return;
+   }
+   const poi=event.target.closest?.(".poi-marker");
+   if(poi){
+    const point=poiData.points.find(p=>p.id===poi.dataset.poi);
+    if(point)updateInfo(point.name+" ("+point.en+") — "+point.kind+(point.artifact?" · "+point.artifact:"")+" · خط العرض "+point.lat+" · خط الطول "+point.lon+". المصدر: ARK Official Community Wiki / Coordinates.");
     return;
    }
    const zone=event.target.closest?.(".spawn-zone,.spawn-point");
