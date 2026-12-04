@@ -196,3 +196,8 @@
 .poi-landmark{background:#ad8530;border-color:#fff0b1}
 .poi-marker:hover,.poi-marker:focus-visible{z-index:5;transform:translate(-50%,-50%) scale(1.45);outline:2px solid white;outline-offset:2px}
 
+
+
+/* Creature index: filter by taming method */
+.tame-filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-6px 0 18px;color:var(--muted);font-size:13px}
+.tame-filter-row select{min-width:190px;max-width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:inherit}
