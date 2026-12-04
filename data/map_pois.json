@@ -1,0 +1,398 @@
+{
+  "map": "The Island",
+  "game": "ARK: Survival Evolved (ASE)",
+  "coordinateSystem": "ARK Official Community Wiki Coordinates; mini-map GPS latitude/longitude (M once)",
+  "source": "https://ark.wiki.gg/wiki/Coordinates",
+  "resourceCaveSource": "https://ark.wiki.gg/wiki/Caves",
+  "updated": "2026-12-04",
+  "categories": [
+    {
+      "id": "artifactCaves",
+      "label": "مداخل كهوف الآثار"
+    },
+    {
+      "id": "artifacts",
+      "label": "مواقع الآثار داخل الكهوف"
+    },
+    {
+      "id": "resourceCaves",
+      "label": "كهوف الموارد تحت الماء"
+    },
+    {
+      "id": "obelisks",
+      "label": "المسلات ومحطة Tek"
+    }
+  ],
+  "points": [
+    {
+      "id": "cave-central",
+      "category": "artifactCaves",
+      "name": "الكهف المركزي",
+      "en": "Central Cave",
+      "artifact": "أثر الذكي (Clever)",
+      "lat": 41.5,
+      "lon": 46.9,
+      "kind": "مدخل كهف أثر",
+      "source": "Coordinates — The Island Cave Entrances"
+    },
+    {
+      "id": "cave-northwest",
+      "category": "artifactCaves",
+      "name": "كهف الشمال الغربي",
+      "en": "North West Cave",
+      "artifact": "أثر السماء (Skylord)",
+      "lat": 19.2,
+      "lon": 19,
+      "kind": "مدخل كهف أثر",
+      "source": "Coordinates — The Island Cave Entrances"
+    },
+    {
+      "id": "cave-lower-south",
+      "category": "artifactCaves",
+      "name": "كهف الجنوب السفلي",
+      "en": "Lower South Cave",
+      "artifact": "أثر الصياد (Hunter)",
+      "lat": 80.2,
+      "lon": 53.5,
+      "kind": "مدخل كهف أثر",
+      "source": "Coordinates — The Island Cave Entrances"
+    },
+    {
+      "id": "cave-northeast",
+      "category": "artifactCaves",
+      "name": "كهف الشمال الشرقي",
+      "en": "North East Cave",
+      "artifact": "أثر المفترس (Devourer)",
+      "lat": 14.7,
+      "lon": 85.4,
+      "kind": "مدخل كهف أثر",
+      "source": "Coordinates — The Island Cave Entrances"
+    },
+    {
+      "id": "cave-upper-south",
+      "category": "artifactCaves",
+      "name": "كهف الجنوب العلوي",
+      "en": "Upper South Cave",
+      "artifact": "أثر القطيع (Pack)",
+      "lat": 68.3,
+      "lon": 56.1,
+      "kind": "مدخل كهف أثر",
+      "source": "Coordinates — The Island Cave Entrances"
+    },
+    {
+      "id": "cave-lava",
+      "category": "artifactCaves",
+      "name": "كهف الحمم",
+      "en": "Lava Cave",
+      "artifact": "أثر الضخم (Massive)",
+      "lat": 70.6,
+      "lon": 86.1,
+      "kind": "مدخل كهف أثر",
+      "source": "Coordinates — The Island Cave Entrances"
+    },
+    {
+      "id": "cave-swamp",
+      "category": "artifactCaves",
+      "name": "كهف المستنقع",
+      "en": "Swamp Cave",
+      "artifact": "أثر المناعة (Immune)",
+      "lat": 62.6,
+      "lon": 37.2,
+      "kind": "مدخل كهف أثر",
+      "source": "Coordinates — The Island Cave Entrances"
+    },
+    {
+      "id": "cave-snow",
+      "category": "artifactCaves",
+      "name": "كهف الثلج",
+      "en": "Snow Cave",
+      "artifact": "أثر القوي (Strong)",
+      "lat": 29.4,
+      "lon": 32,
+      "kind": "مدخل كهف أثر",
+      "source": "Coordinates — The Island Cave Entrances"
+    },
+    {
+      "id": "cave-lost-faith",
+      "category": "artifactCaves",
+      "name": "كهوف الإيمان المفقود",
+      "en": "The Caverns of Lost Faith",
+      "artifact": "أثر الغاشم (Brute)",
+      "lat": 53.7,
+      "lon": 10.4,
+      "kind": "مدخل كهف أثر",
+      "source": "Coordinates — The Island Cave Entrances"
+    },
+    {
+      "id": "cave-lost-hope",
+      "category": "artifactCaves",
+      "name": "كهوف الأمل المفقود",
+      "en": "The Caverns of Lost Hope",
+      "artifact": "أثر الماكر (Cunning)",
+      "lat": 45.8,
+      "lon": 89.3,
+      "kind": "مدخل كهف أثر",
+      "source": "Coordinates — The Island Cave Entrances"
+    },
+    {
+      "id": "artifact-clever",
+      "category": "artifacts",
+      "name": "أثر الذكي",
+      "en": "Artifact of the Clever",
+      "lat": 39.5,
+      "lon": 45.9,
+      "kind": "موقع الأثر",
+      "source": "Coordinates — The Island Artifacts"
+    },
+    {
+      "id": "artifact-skylord",
+      "category": "artifacts",
+      "name": "أثر السماء",
+      "en": "Artifact of the Skylord",
+      "lat": 19.5,
+      "lon": 18.3,
+      "kind": "موقع الأثر",
+      "source": "Coordinates — The Island Artifacts"
+    },
+    {
+      "id": "artifact-hunter",
+      "category": "artifacts",
+      "name": "أثر الصياد",
+      "en": "Artifact of the Hunter",
+      "lat": 83.5,
+      "lon": 56,
+      "kind": "موقع الأثر",
+      "source": "Coordinates — The Island Artifacts"
+    },
+    {
+      "id": "artifact-devourer",
+      "category": "artifacts",
+      "name": "أثر المفترس",
+      "en": "Artifact of the Devourer",
+      "lat": 16.1,
+      "lon": 84.5,
+      "kind": "موقع الأثر",
+      "source": "Coordinates — The Island Artifacts"
+    },
+    {
+      "id": "artifact-pack",
+      "category": "artifacts",
+      "name": "أثر القطيع",
+      "en": "Artifact of the Pack",
+      "lat": 72.9,
+      "lon": 60.9,
+      "kind": "موقع الأثر",
+      "source": "Coordinates — The Island Artifacts"
+    },
+    {
+      "id": "artifact-massive",
+      "category": "artifacts",
+      "name": "أثر الضخم",
+      "en": "Artifact of the Massive",
+      "lat": 67,
+      "lon": 85.9,
+      "kind": "موقع الأثر",
+      "source": "Coordinates — The Island Artifacts"
+    },
+    {
+      "id": "artifact-immune",
+      "category": "artifacts",
+      "name": "أثر المناعة",
+      "en": "Artifact of the Immune",
+      "lat": 62.1,
+      "lon": 39.5,
+      "kind": "موقع الأثر",
+      "source": "Coordinates — The Island Artifacts"
+    },
+    {
+      "id": "artifact-strong",
+      "category": "artifacts",
+      "name": "أثر القوي",
+      "en": "Artifact of the Strong",
+      "lat": 29.9,
+      "lon": 26.5,
+      "kind": "موقع الأثر",
+      "source": "Coordinates — The Island Artifacts"
+    },
+    {
+      "id": "artifact-brute",
+      "category": "artifacts",
+      "name": "أثر الغاشم",
+      "en": "Artifact of the Brute",
+      "lat": 60.8,
+      "lon": 22,
+      "kind": "موقع الأثر",
+      "source": "Coordinates — The Island Artifacts"
+    },
+    {
+      "id": "artifact-cunning",
+      "category": "artifacts",
+      "name": "أثر الماكر",
+      "en": "Artifact of the Cunning",
+      "lat": 46.4,
+      "lon": 83.3,
+      "kind": "موقع الأثر",
+      "source": "Coordinates — The Island Artifacts"
+    },
+    {
+      "id": "resource-cave-1",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 1",
+      "en": "Underwater Resource Cave 1",
+      "lat": 16,
+      "lon": 10.4,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "resource-cave-2",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 2",
+      "en": "Underwater Resource Cave 2",
+      "lat": 10.2,
+      "lon": 21.8,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "resource-cave-3",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 3",
+      "en": "Underwater Resource Cave 3",
+      "lat": 10.5,
+      "lon": 39.9,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "resource-cave-4",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 4",
+      "en": "Underwater Resource Cave 4",
+      "lat": 8,
+      "lon": 90.1,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "resource-cave-5",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 5",
+      "en": "Underwater Resource Cave 5",
+      "lat": 36.2,
+      "lon": 91.1,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "resource-cave-6",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 6",
+      "en": "Underwater Resource Cave 6",
+      "lat": 50.1,
+      "lon": 11.1,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "resource-cave-7",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 7",
+      "en": "Underwater Resource Cave 7",
+      "lat": 52.8,
+      "lon": 91.8,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "resource-cave-8",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 8",
+      "en": "Underwater Resource Cave 8",
+      "lat": 83.3,
+      "lon": 10,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "resource-cave-9",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 9",
+      "en": "Underwater Resource Cave 9",
+      "lat": 90.9,
+      "lon": 13.6,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "resource-cave-10",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 10",
+      "en": "Underwater Resource Cave 10",
+      "lat": 90.1,
+      "lon": 36.7,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "resource-cave-11",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 11",
+      "en": "Underwater Resource Cave 11",
+      "lat": 90.7,
+      "lon": 71.4,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "resource-cave-12",
+      "category": "resourceCaves",
+      "name": "كهف موارد تحت الماء 12",
+      "en": "Underwater Resource Cave 12",
+      "lat": 87.1,
+      "lon": 90.2,
+      "kind": "كهف موارد تحت الماء",
+      "source": "Caves — Resource Cave Locations"
+    },
+    {
+      "id": "obelisk-red",
+      "category": "obelisks",
+      "name": "المسلة الحمراء",
+      "en": "Red Obelisk",
+      "lat": 79.8,
+      "lon": 17.4,
+      "kind": "مسلة",
+      "source": "Coordinates — The Island Obelisks"
+    },
+    {
+      "id": "obelisk-green",
+      "category": "obelisks",
+      "name": "المسلة الخضراء",
+      "en": "Green Obelisk",
+      "lat": 58.9,
+      "lon": 72.3,
+      "kind": "مسلة",
+      "source": "Coordinates — The Island Obelisks"
+    },
+    {
+      "id": "obelisk-blue",
+      "category": "obelisks",
+      "name": "المسلة الزرقاء",
+      "en": "Blue Obelisk",
+      "lat": 25.4,
+      "lon": 25.6,
+      "kind": "مسلة",
+      "source": "Coordinates — The Island Obelisks"
+    },
+    {
+      "id": "tek-terminal",
+      "category": "obelisks",
+      "name": "محطة كهف Tek",
+      "en": "Tek Cave Terminal",
+      "lat": 43.1,
+      "lon": 39.1,
+      "kind": "محطة Tek",
+      "source": "Coordinates — The Island Obelisks"
+    }
+  ]
+}
