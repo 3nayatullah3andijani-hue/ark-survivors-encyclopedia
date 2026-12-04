@@ -182,3 +182,7 @@
 .resource-layer-icon svg{width:100%;height:100%;display:block}
 .resource-layer-label{padding-inline-start:20px}
 .map-overlay{z-index:1}
+
+/* Resource guide actions — open a selected map layer */
+.resource-map-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 12px;border:1px solid #526e51;border-radius:8px;background:#203629;color:#e3efd6;font:inherit;font-size:13px;cursor:pointer}
+.resource-map-link:hover{background:#2b4935;border-color:#91b47f}
