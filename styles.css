@@ -195,3 +195,9 @@
 .poi-resource-cave{background:#237b8a;border-color:#c4f6ff}
 .poi-landmark{background:#ad8530;border-color:#fff0b1}
 .poi-marker:hover,.poi-marker:focus-visible{z-index:5;transform:translate(-50%,-50%) scale(1.45);outline:2px solid white;outline-offset:2px}
+
+
+/* Creature detail source references */
+.source-links{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0c1712;font-size:13px;line-height:1.9;color:var(--muted)}
+.source-links a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.source-links a:hover{color:#fff1b8}
