@@ -1272,7 +1272,10 @@
       "torpor": 2733.5,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://cdn.mos.cms.futurecdn.net/957f8e0a091715d9b3e5483a5ebd0300.png",
+    "imageCredit": "PC Gamer — ARK: Survival Evolved gameplay screenshot",
+    "imageType": "لقطة من اللعبة"
   },
   {
     "id": 22,
@@ -5937,7 +5940,10 @@
       "torpor": 1192.8,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://survivetheark.com/index.php?%2Fgallery%2Fimage%2F11274-pelagornoris%2F=&do=download",
+    "imageCredit": "ARK Official Community Forums — Pelagornis gameplay screenshot",
+    "imageType": "لقطة من اللعبة"
   },
   {
     "id": 81,
