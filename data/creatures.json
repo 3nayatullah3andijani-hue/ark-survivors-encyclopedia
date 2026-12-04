@@ -8295,7 +8295,10 @@
       "torpor": 1491,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://survivetheark.com/uploads/monthly_2018_09/large.Para_1.jpg.be6ffc09ed01212654dc5505ef1873b5.jpg",
+    "imageCredit": "ARK Official Community Forums — Community Crunch 149",
+    "imageType": "لقطة للمخلوق التقني داخل ARK: Survival Evolved"
   },
   {
     "id": 111,
@@ -8391,7 +8394,10 @@
       "torpor": 18389,
       "torporDrainPerSecond": 11.731,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://survivetheark.com/uploads/monthly_2018_10/Quetz.jpg.ae51c8b02a5277ca450c59cc1655c7ff.jpg",
+    "imageCredit": "ARK Official Community Forums — Community Crunch 153",
+    "imageType": "لقطة للمخلوق التقني داخل ARK: Survival Evolved"
   },
   {
     "id": 112,
@@ -8487,7 +8493,10 @@
       "torpor": 1789.2,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://images.steamusercontent.com/ugc/958597126041223058/835E884A7826758A2E64509B455B93E32D076640/?ima=fit&imcolor=%23000000&imh=576&impolicy=Letterbox&imw=1024&letterbox=true",
+    "imageCredit": "Steam Community — ARK Survival Evolved screenshot",
+    "imageType": "لقطة للمخلوق التقني داخل ARK: Survival Evolved"
   },
   {
     "id": 113,
@@ -8583,7 +8592,10 @@
       "torpor": 15407,
       "torporDrainPerSecond": 2.502,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://assets.gamepur.com/wp-content/uploads/2022/01/07110025/Tek-Rex.jpg",
+    "imageCredit": "Gamepur — ARK Survival Evolved guide",
+    "imageType": "لقطة للمخلوق التقني داخل ARK: Survival Evolved"
   },
   {
     "id": 114,
@@ -8668,6 +8680,9 @@
       "torpor": 4970,
       "torporDrainPerSecond": 1.035,
       "note": "حساب مرجعي وفق معادلة جدول الترويض الرسمي، مستوى 150 ومعدلات 1×. الأرقام تختلف مع مستوى المخلوق وإعدادات السيرفر."
-    }
+    },
+    "imageUrl": "https://assets.gamepur.com/wp-content/uploads/2022/01/07105556/Tek-Stego-1.jpg",
+    "imageCredit": "Gamepur — ARK Survival Evolved guide",
+    "imageType": "لقطة للمخلوق التقني داخل ARK: Survival Evolved"
   }
 ]
