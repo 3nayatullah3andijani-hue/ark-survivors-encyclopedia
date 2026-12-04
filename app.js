@@ -69,6 +69,9 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
  const getResource=id=>resourceData?.resources.find(r=>r.id===id);
  const getSpawnGroup=id=>spawnData?.groups.find(g=>g.id===id);
  function updateInfo(message){if(info)info.textContent=message;}
+ // ARK Official Community Wiki MapLocations calibration for The Island Topographic Map.
+ // The image's map frame spans GPS 7.2..92.8, not the entire image canvas.
+ const mapCoordToImagePercent=value=>((Number(value)-7.2)/(92.8-7.2))*100;
  const resourceIcons={
   metal:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20 7 10 14 4 24 7 29 16 24 26 13 29 6 25Z" fill="#77828b" stroke="#20282d" stroke-width="1.5" stroke-linejoin="round"/><path d="m7 10 9 5 8-8-10-3Z" fill="#c0c7cb"/><path d="m16 15 8-8 5 9-13 1-3 12-7-4Z" fill="#929da4"/><path d="m16 15 13 1-5 10-11 3Z" fill="#535e65"/><path d="m7 10 9 5-3 14-7-4Z" fill="#68747c"/></svg>`,
   crystal:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="m5 25 5-17 5 8-2 13Z" fill="#5bb9d1" stroke="#173c4b" stroke-width="1.2"/><path d="m12 28 3-23 7 12-3 12Z" fill="#a9eafa" stroke="#315a75" stroke-width="1.2"/><path d="m19 28 3-15 5 7-3 8Z" fill="#6c9dd4" stroke="#273f68" stroke-width="1.2"/><path d="m10 8 5 8-5 9Z" fill="#d8fbff"/><path d="m15 5 7 12-7-1Z" fill="#e5fdff"/></svg>`,
@@ -86,8 +89,8 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
     const marker=document.createElement("button");
     marker.type="button";
     marker.className="resource-marker resource-"+resource.id+(cave?" resource-cave-marker":"");
-    marker.style.left=point.lon+"%";
-    marker.style.top=point.lat+"%";
+    marker.style.left=mapCoordToImagePercent(point.lon)+"%";
+    marker.style.top=mapCoordToImagePercent(point.lat)+"%";
     marker.dataset.resource=resource.id;marker.dataset.lat=point.lat;marker.dataset.lon=point.lon;marker.dataset.locationType=cave?"cave":"surface";
     const locationLabel=cave?"داخل كهف":"على السطح";
     marker.setAttribute("aria-label",resource.ar+" — "+locationLabel+" — Lat "+point.lat+"، Lon "+point.lon);
@@ -106,7 +109,7 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
   group.zones.forEach((zone,index)=>{
    const shape=document.createElementNS("http://www.w3.org/2000/svg","polygon");
    shape.setAttribute("class","spawn-zone spawn-"+group.category);
-   shape.setAttribute("points",zone.lon1+","+zone.lat1+" "+zone.lon2+","+zone.lat1+" "+zone.lon2+","+zone.lat2+" "+zone.lon1+","+zone.lat2);
+   shape.setAttribute("points",mapCoordToImagePercent(zone.lon1)+","+mapCoordToImagePercent(zone.lat1)+" "+mapCoordToImagePercent(zone.lon2)+","+mapCoordToImagePercent(zone.lat1)+" "+mapCoordToImagePercent(zone.lon2)+","+mapCoordToImagePercent(zone.lat2)+" "+mapCoordToImagePercent(zone.lon1)+","+mapCoordToImagePercent(zone.lat2));
    shape.style.setProperty("--spawn-color",color);
    shape.dataset.group=group.id;shape.dataset.lat=zone.lat;shape.dataset.lon=zone.lon;
    shape.dataset.zone="نطاق "+(index+1);
@@ -117,7 +120,7 @@ load().catch(()=>{$("#creatureGrid").innerHTML="<p>تعذر تحميل قاعد�
   group.points.forEach((point,index)=>{
    const circle=document.createElementNS("http://www.w3.org/2000/svg","circle");
    circle.setAttribute("class","spawn-point spawn-"+group.category);
-   circle.setAttribute("cx",point.lon);circle.setAttribute("cy",point.lat);circle.setAttribute("r","0.48");
+   circle.setAttribute("cx",mapCoordToImagePercent(point.lon));circle.setAttribute("cy",mapCoordToImagePercent(point.lat));circle.setAttribute("r","0.48");
    circle.style.setProperty("--spawn-color",color);
    circle.dataset.group=group.id;circle.dataset.lat=point.lat;circle.dataset.lon=point.lon;
    circle.dataset.zone="نقطة "+(index+1);
