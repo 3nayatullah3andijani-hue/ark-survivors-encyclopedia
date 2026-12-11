@@ -1,7 +1,7 @@
 {
   "game": "ARK: Survival Evolved",
   "map": "The Island",
-  "coordinateSystem": "ARK Wiki map coordinates as percentages from 0 to 100",
+  "coordinateSystem": "ARK Official Community Wiki mini-map GPS coordinates (M once); not the in-game map screen (M twice), Tek Gauntlets, or TPCoords values",
   "axisConvention": "x = longitude (left to right); y = latitude (top to bottom). Stored in this app as lon=x and lat=y.",
   "sourceName": "ARK Official Community Wiki — Resource Map/The Island (ASE data)",
   "sourceUrl": "https://ark.wiki.gg/wiki/Resource_Map/The_Island",
@@ -10,7 +10,7 @@
   "extractionDataSource": "https://github.com/JorgeLopxz/dododex-v2/blob/main/src/data/wiki-maps.json",
   "sourceSnapshotDate": "2026-07-15",
   "sourceDataBlobSha": "194246b8bbd28e58572202bcd5bf4d9d77a1a95e",
-  "sourceNote": "This snapshot was generated from the ASE base data page Data:Maps/Resources/The Island. The extractor loads the base page for ASE and only merges /ASA data when building ASA; these coordinates are map percentages, not GPS waypoint values from pressing M twice. Surface and cave nodes are kept separate. Community-wiki mapped nodes are not a guarantee that a node is currently spawned on every server.",
+  "sourceNote": "This snapshot was generated from the ASE base data page Data:Maps/Resources/The Island. Coordinates match the in-game mini-map (press M once), as documented by the ARK Official Community Wiki. They are not the values shown on the in-game map screen (press M twice), Tek Gauntlets, or the TPCoords command. Surface and cave nodes are kept separate. Community-wiki mapped nodes are not a guarantee that a node is currently spawned on every server.",
   "totals": {
     "surface": 2207,
     "caves": 217,
