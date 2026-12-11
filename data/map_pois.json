@@ -41,10 +41,11 @@
       "name": "كهف الشمال الغربي",
       "en": "North West Cave",
       "artifact": "أثر السماء (Skylord)",
-      "lat": 19.2,
+      "lat": 19.3,
       "lon": 19,
       "kind": "مدخل كهف أثر",
-      "source": "Coordinates — The Island Cave Entrances"
+      "source": "ARK Official Community Wiki — Artifact_of_the_Skylord",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_the_Skylord"
     },
     {
       "id": "cave-lower-south",
@@ -52,10 +53,11 @@
       "name": "كهف الجنوب السفلي",
       "en": "Lower South Cave",
       "artifact": "أثر الصياد (Hunter)",
-      "lat": 80.2,
+      "lat": 80.3,
       "lon": 53.5,
       "kind": "مدخل كهف أثر",
-      "source": "Coordinates — The Island Cave Entrances"
+      "source": "ARK Official Community Wiki — Artifact_of_The_Hunter",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_The_Hunter"
     },
     {
       "id": "cave-northeast",
@@ -74,10 +76,11 @@
       "name": "كهف الجنوب العلوي",
       "en": "Upper South Cave",
       "artifact": "أثر القطيع (Pack)",
-      "lat": 68.3,
-      "lon": 56.1,
+      "lat": 68.2,
+      "lon": 56.2,
       "kind": "مدخل كهف أثر",
-      "source": "Coordinates — The Island Cave Entrances"
+      "source": "ARK Official Community Wiki — Artifact_of_the_Pack",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_the_Pack"
     },
     {
       "id": "cave-lava",
@@ -96,10 +99,11 @@
       "name": "كهف المستنقع",
       "en": "Swamp Cave",
       "artifact": "أثر المناعة (Immune)",
-      "lat": 62.6,
-      "lon": 37.2,
+      "lat": 62.7,
+      "lon": 37.3,
       "kind": "مدخل كهف أثر",
-      "source": "Coordinates — The Island Cave Entrances"
+      "source": "ARK Official Community Wiki — Artifact_of_the_Immune",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_the_Immune"
     },
     {
       "id": "cave-snow",
@@ -107,10 +111,11 @@
       "name": "كهف الثلج",
       "en": "Snow Cave",
       "artifact": "أثر القوي (Strong)",
-      "lat": 29.4,
-      "lon": 32,
+      "lat": 29.1,
+      "lon": 31.8,
       "kind": "مدخل كهف أثر",
-      "source": "Coordinates — The Island Cave Entrances"
+      "source": "ARK Official Community Wiki — Artifact_of_the_Strong",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_the_Strong"
     },
     {
       "id": "cave-lost-faith",
@@ -129,10 +134,11 @@
       "name": "كهوف الأمل المفقود",
       "en": "The Caverns of Lost Hope",
       "artifact": "أثر الماكر (Cunning)",
-      "lat": 45.8,
-      "lon": 89.3,
+      "lat": 45.9,
+      "lon": 88.9,
       "kind": "مدخل كهف أثر",
-      "source": "Coordinates — The Island Cave Entrances"
+      "source": "ARK Official Community Wiki — Artifact_of_the_Cunning",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_the_Cunning"
     },
     {
       "id": "artifact-clever",
@@ -149,10 +155,11 @@
       "category": "artifacts",
       "name": "أثر السماء",
       "en": "Artifact of the Skylord",
-      "lat": 19.5,
-      "lon": 18.3,
+      "lat": 19.6,
+      "lon": 18.4,
       "kind": "موقع الأثر",
-      "source": "Coordinates — The Island Artifacts"
+      "source": "ARK Official Community Wiki — Artifact_of_the_Skylord",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_the_Skylord"
     },
     {
       "id": "artifact-hunter",
@@ -170,19 +177,21 @@
       "name": "أثر المفترس",
       "en": "Artifact of the Devourer",
       "lat": 16.1,
-      "lon": 84.5,
+      "lon": 84.6,
       "kind": "موقع الأثر",
-      "source": "Coordinates — The Island Artifacts"
+      "source": "ARK Official Community Wiki — Artifact_of_the_Devourer",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_the_Devourer"
     },
     {
       "id": "artifact-pack",
       "category": "artifacts",
       "name": "أثر القطيع",
       "en": "Artifact of the Pack",
-      "lat": 72.9,
-      "lon": 60.9,
+      "lat": 73,
+      "lon": 61,
       "kind": "موقع الأثر",
-      "source": "Coordinates — The Island Artifacts"
+      "source": "ARK Official Community Wiki — Artifact_of_the_Pack",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_the_Pack"
     },
     {
       "id": "artifact-massive",
@@ -190,19 +199,21 @@
       "name": "أثر الضخم",
       "en": "Artifact of the Massive",
       "lat": 67,
-      "lon": 85.9,
+      "lon": 86,
       "kind": "موقع الأثر",
-      "source": "Coordinates — The Island Artifacts"
+      "source": "ARK Official Community Wiki — Artifact_of_the_Massive",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_the_Massive"
     },
     {
       "id": "artifact-immune",
       "category": "artifacts",
       "name": "أثر المناعة",
       "en": "Artifact of the Immune",
-      "lat": 62.1,
-      "lon": 39.5,
+      "lat": 62.2,
+      "lon": 39.6,
       "kind": "موقع الأثر",
-      "source": "Coordinates — The Island Artifacts"
+      "source": "ARK Official Community Wiki — Artifact_of_the_Immune",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_the_Immune"
     },
     {
       "id": "artifact-strong",
@@ -230,9 +241,10 @@
       "name": "أثر الماكر",
       "en": "Artifact of the Cunning",
       "lat": 46.4,
-      "lon": 83.3,
+      "lon": 83.4,
       "kind": "موقع الأثر",
-      "source": "Coordinates — The Island Artifacts"
+      "source": "ARK Official Community Wiki — Artifact_of_the_Cunning",
+      "sourceUrl": "https://ark.wiki.gg/wiki/Artifact_of_the_Cunning"
     },
     {
       "id": "resource-cave-1",
@@ -395,5 +407,5 @@
       "source": "Coordinates — The Island Obelisks"
     }
   ],
-  "sourceNote": "Points of interest are recorded as GPS latitude/longitude for ARK: Survival Evolved on The Island. Artifact-cave entrances are distinct from artifact locations inside the caves. Underwater resource-cave coordinates are listed separately from resource nodes. The three obelisks and Tek Cave Terminal use the published ASE coordinates."
+  "sourceNote": "Artifact-cave entrance coordinates and artifact locations are recorded separately. Where an individual artifact page publishes both markers, this dataset follows that page's The Island coordinates. Each individually cross-checked point includes its sourceUrl. All values are for ARK: Survival Evolved (ASE)."
 }
