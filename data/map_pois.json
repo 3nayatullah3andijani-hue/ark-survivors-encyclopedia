@@ -1,7 +1,7 @@
 {
   "map": "The Island",
   "game": "ARK: Survival Evolved (ASE)",
-  "coordinateSystem": "ARK Official Community Wiki Coordinates; mini-map GPS latitude/longitude (M once)",
+  "coordinateSystem": "ARK: Survival Evolved (ASE) GPS latitude/longitude coordinates for The Island points of interest",
   "source": "https://ark.wiki.gg/wiki/Coordinates",
   "resourceCaveSource": "https://ark.wiki.gg/wiki/Caves",
   "updated": "2026-12-04",
@@ -394,5 +394,6 @@
       "kind": "محطة Tek",
       "source": "Coordinates — The Island Obelisks"
     }
-  ]
+  ],
+  "sourceNote": "Points of interest are recorded as GPS latitude/longitude for ARK: Survival Evolved on The Island. Artifact-cave entrances are distinct from artifact locations inside the caves. Underwater resource-cave coordinates are listed separately from resource nodes. The three obelisks and Tek Cave Terminal use the published ASE coordinates."
 }
